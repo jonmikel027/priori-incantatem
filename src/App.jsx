@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Inicio from "./pages/Inicio";
+import SeleccionPersonaje from "./pages/SeleccionPersonaje";
 import "./App.css";
 
 function App() {
@@ -12,12 +13,7 @@ function App() {
       )}
 
       {pantalla === "seleccion" && (
-        <main>
-          <h1>Elige tu personaje</h1>
-          <button type="button" onClick={() => setPantalla("inicio")} >
-            Volver al inicio
-          </button>
-        </main>
+        <SeleccionPersonaje cambiarPantalla={setPantalla} />
       )}
 
       {pantalla === "hechizos" && (
