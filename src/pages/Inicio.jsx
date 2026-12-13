@@ -2,7 +2,7 @@ function Inicio({ cambiarPantalla }) {
     return (
         <main>
             <h1>Expelliarmus</h1>
-            <p>Prepara tu varita y demuestra tu habilidad en un duelo.</p>
+            <p>Bienvenidos a la arena de duelos mágicos.</p>
 
             <div>
                 <button
