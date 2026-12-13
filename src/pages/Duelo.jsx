@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import personajes from "../data/personajes.json";
 import hechizos from "../data/hechizos.json";
+import { obtenerClima } from "../services/clima.js";
 
 function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
 
@@ -23,11 +24,38 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
     const [resultadoRonda, setResultadoRonda] = useState("");
     const [puntosJugador, setPuntosJugador] = useState(0);
     const [puntosRival, setPuntosRival] = useState(0);
+    const [codigoClima, setCodigoClima] = useState(null);
+    const [errorClima, setErrorClima] = useState("");
 
     const dueloTerminado = puntosRival >= victoriasNecesarias || puntosJugador >= victoriasNecesarias;
 
     const experienciaVictoria = 100;
     const experienciaDerrota = 25;
+
+    useEffect(() => {
+        let activo = true;
+
+        async function cargarClima() {
+
+            try {
+                const codigo = await obtenerClima();
+
+                if (activo) {
+                    setCodigoClima(codigo);
+                }
+            } catch (error) {
+                if (activo) {
+                    setErrorClima(error.message);
+                }
+            }
+        }
+
+        cargarClima();
+
+        return () => {
+            activo = false;
+        }
+    }, []);
 
     function jugarRonda(tipoHechizo) {
 
@@ -101,13 +129,26 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
         setHechizoRival(null);
     }
 
+    let ambiente = "nublado";
+
+    if (codigoClima === 0 || codigoClima === 1) {
+        ambiente = "despejado";
+    } else if (codigoClima >= 51) {
+        ambiente = "mal-tiempo";
+    }
+
     return (
-        <main>
+        <main className={`duelo duelo--${ambiente}`}>
             <h1>Duelo</h1>
             <p>Tu personaje: {personajeSeleccionado.nombre}</p>
             <p>Tu rival: {rival.nombre}</p>
             <p>Marcador: {puntosJugador} - {puntosRival}</p>
-
+            <p>Ambiente: {ambiente}</p>
+            {errorClima ? (
+                <p>No se pudo consultar el clima: {errorClima}</p>
+            ) : (
+                <p>Código del clima: {codigoClima ?? "Cargando..."}</p>
+            )}
             <button
                 type="button"
                 onClick={() => jugarRonda("ofensivo")}
