@@ -1,23 +1,25 @@
-import { useState, useEffect } from "react";
-import { obtenerPersonajes } from "../services/personajes";
+import personajes from "../data/personajes.json";
+import { useState } from "react";
 
-function SeleccionPersonaje({ cambiarPantalla }) {
+function SeleccionPersonaje({ cambiarPantalla, personajeSeleccionado, seleccionarPersonaje }) {
 
-    const [personajes, setPersonajes] = useState([]);
-    const [error, setError] = useState("");
+    const [busqueda, setBusqueda] = useState("");
+    const [casaSeleccionada, setCasaSeleccionada] = useState("");
 
-    useEffect(() => {
-        async function cargarPersonajes() {
-            try {
-                const personajesAPI = await obtenerPersonajes();
-                setPersonajes(personajesAPI);
-            } catch (error) {
-                setError(error.message);
-            }
-        }
+    const personajesFiltrados = personajes.filter((personaje) => {
 
-        cargarPersonajes();
-    }, []);
+        const coincideNombre = personaje.nombre.toLowerCase().includes(busqueda.toLowerCase());
+        const coincideCasa =
+            casaSeleccionada === "" ||
+            (casaSeleccionada === "sin-casa"
+                ? personaje.casa == null
+                : personaje.casa === casaSeleccionada
+            )
+
+        return coincideNombre && coincideCasa
+    });
+
+    const personajesOrdenados = [...personajesFiltrados].sort((personajeA, personajeB) => personajeA.nombre.localeCompare(personajeB.nombre, "es"));
 
     return (
         <main>
@@ -28,18 +30,60 @@ function SeleccionPersonaje({ cambiarPantalla }) {
                 Volver al inicio
             </button>
 
-            {error &&
-                <p>{error}</p>}
+            {personajeSeleccionado && (
+                <div>
+                    <p>Has elegido a {personajeSeleccionado.nombre} </p>
+
+                    <button
+                        type="button"
+                        onClick={() => cambiarPantalla("duelo")}
+                    >
+                        Empezar duelo
+                    </button>
+                </div>
+            )}
+
+            <label htmlFor="buscar-personaje">Buscar personaje</label>
+            <input
+                id="buscar-personaje"
+                type="search"
+                value={busqueda}
+                onChange={(evento) => setBusqueda(evento.target.value)}
+            />
+
+            <label htmlFor="filtrar-casa">Casa</label>
+            <select
+                id="filtrar-casa"
+                value={casaSeleccionada}
+                onChange={(evento) => setCasaSeleccionada(evento.target.value)}
+            >
+                <option value="">Todas las casas</option>
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="sin-casa">Sin casa de Hogwarts</option>
+            </select>
+
+            {personajesFiltrados.length === 0 && (
+                <p>No se han encontrado personajes.</p>
+            )}
 
             <ul>
-                {personajes.map((personaje) => (
+                {personajesOrdenados.map((personaje) => (
                     <li key={personaje.id}>
                         <img
-                            src={personaje.image}
-                            alt={personaje.name}
+                            src={personaje.imagen}
+                            alt={personaje.nombre}
                             width="120"
                         />
-                        <h2>{personaje.name}</h2>
+                        <h2>{personaje.nombre}</h2>
+                        <button
+                            type="button"
+                            onClick={() => seleccionarPersonaje(personaje)}
+                        >
+                            Elegir
+                        </button>
                     </li>
                 ))}
             </ul>
