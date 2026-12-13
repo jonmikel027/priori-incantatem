@@ -1,0 +1,20 @@
+[
+    {
+        "id": "expulso",
+        "nombre": "Expulso",
+        "tipo": "ofensivo",
+        "descripcion": "Provoca una explosión."
+    },
+    {
+        "id": "protego",
+        "nombre": "Protego",
+        "tipo": "defensivo",
+        "descripcion": "Crea un escudo mágico."
+    },
+    {
+        "id": "desmaius",
+        "nombre": "Desmaius",
+        "tipo": "aturdidor",
+        "descripcion": "Aturde al objetivo."
+    }
+]
