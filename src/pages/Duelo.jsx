@@ -3,7 +3,7 @@ import { useState } from "react";
 import personajes from "../data/personajes.json";
 import hechizos from "../data/hechizos.json";
 
-function Duelo({ personajeSeleccionado, cambiarPantalla }) {
+function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
 
     const victoriasNecesarias = 2;
     const rivalesDisponibles = personajes.filter((personaje) => personaje.id !== personajeSeleccionado.id);
@@ -26,7 +26,8 @@ function Duelo({ personajeSeleccionado, cambiarPantalla }) {
 
     const dueloTerminado = puntosRival >= victoriasNecesarias || puntosJugador >= victoriasNecesarias;
 
-
+    const experienciaVictoria = 100;
+    const experienciaDerrota = 25;
 
     function jugarRonda(tipoHechizo) {
 
@@ -75,9 +76,18 @@ function Duelo({ personajeSeleccionado, cambiarPantalla }) {
         ) {
             setResultadoRonda("Has ganado la ronda");
             setPuntosJugador((puntosAnteriores) => puntosAnteriores + 1);
+
+            if (puntosJugador + 1 >= victoriasNecesarias) {
+                sumarExperiencia(experienciaVictoria);
+            }
+
         } else {
             setResultadoRonda(rival.nombre + " ha ganado la ronda");
             setPuntosRival((puntosAnteriores) => puntosAnteriores + 1);
+
+            if (puntosRival + 1 >= victoriasNecesarias) {
+                sumarExperiencia(experienciaDerrota);
+            }
         }
     }
 
