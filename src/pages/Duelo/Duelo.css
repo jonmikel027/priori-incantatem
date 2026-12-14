@@ -597,3 +597,404 @@
     font-size: 0.7rem;
   }
 }
+
+/* CAPA DE ANIMACIÓN */
+
+.duelo__magia {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Proyectiles */
+
+.duelo__proyectil {
+  position: absolute;
+  top: 54%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-magia);
+  box-shadow:
+    0 0 10px 4px currentColor,
+    0 0 30px 8px currentColor;
+  transform: translate(-50%, -50%);
+}
+
+/* Estelas */
+
+.duelo__proyectil::before {
+  position: absolute;
+  top: 6px;
+  width: 65px;
+  height: 8px;
+  border-radius: 50%;
+  content: "";
+  filter: blur(2px);
+}
+
+.duelo__proyectil--jugador {
+  left: 30%;
+}
+
+.duelo__proyectil--jugador::before {
+  right: 10px;
+  background: linear-gradient(to right,
+      transparent,
+      currentColor);
+}
+
+.duelo__proyectil--rival {
+  left: 70%;
+}
+
+.duelo__proyectil--rival::before {
+  left: 10px;
+  background: linear-gradient(to left,
+      transparent,
+      currentColor);
+}
+
+/* Fase 1: los dos hechizos avanzan al centro */
+
+.duelo__magia--lanzamiento .duelo__proyectil--jugador {
+  animation: lanzamiento-jugador 800ms ease-in forwards;
+}
+
+.duelo__magia--lanzamiento .duelo__proyectil--rival {
+  animation: lanzamiento-rival 800ms ease-in forwards;
+}
+
+/* Fases 2 y 3: parten del centro */
+
+.duelo__magia--choque .duelo__proyectil,
+.duelo__magia--impacto .duelo__proyectil {
+  left: 50%;
+}
+
+/* Destello del choque */
+
+.duelo__choque {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff2cf;
+  box-shadow: 0 0 35px 15px #f4d69f;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.duelo__magia--choque .duelo__choque {
+  animation: destello-choque 300ms ease-out forwards;
+}
+
+/* Fase 3: desaparece el hechizo perdedor */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--rival,
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--jugador,
+.duelo__magia--impacto[data-ganador="empate"] .duelo__proyectil {
+  opacity: 0;
+}
+
+/* El ganador continúa hasta el contrario */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--jugador {
+  animation: impacto-jugador 600ms ease-out forwards;
+}
+
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--rival {
+  animation: impacto-rival 600ms ease-out forwards;
+}
+
+/* Recorridos de lanzamiento */
+
+@keyframes lanzamiento-jugador {
+  from {
+    left: 30%;
+  }
+
+  to {
+    left: 50%;
+  }
+}
+
+@keyframes lanzamiento-rival {
+  from {
+    left: 70%;
+  }
+
+  to {
+    left: 50%;
+  }
+}
+
+/* Recorridos de impacto */
+
+@keyframes impacto-jugador {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+
+  to {
+    left: 75%;
+    opacity: 0;
+  }
+}
+
+@keyframes impacto-rival {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+
+  to {
+    left: 25%;
+    opacity: 0;
+  }
+}
+
+/* Expansión del destello */
+
+@keyframes destello-choque {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3);
+  }
+}
+
+/* Ajustes de los proyectiles en móvil */
+
+@media (max-width: 700px) {
+  .duelo__proyectil {
+    width: 14px;
+    height: 14px;
+    box-shadow:
+      0 0 8px 3px currentColor,
+      0 0 20px 5px currentColor;
+  }
+
+  .duelo__proyectil::before {
+    top: 4px;
+    width: 35px;
+    height: 6px;
+  }
+}
+
+/* CAPA DE ANIMACIÓN */
+
+.duelo__magia {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Proyectiles */
+
+.duelo__proyectil {
+  position: absolute;
+  top: 54%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-magia);
+  box-shadow:
+    0 0 10px 4px currentColor,
+    0 0 30px 8px currentColor;
+  transform: translate(-50%, -50%);
+}
+
+/* Estelas */
+
+.duelo__proyectil::before {
+  position: absolute;
+  top: 6px;
+  width: 65px;
+  height: 8px;
+  border-radius: 50%;
+  content: "";
+  filter: blur(2px);
+}
+
+.duelo__proyectil--jugador {
+  left: 30%;
+}
+
+.duelo__proyectil--jugador::before {
+  right: 10px;
+  background: linear-gradient(to right,
+      transparent,
+      currentColor);
+}
+
+.duelo__proyectil--rival {
+  left: 70%;
+}
+
+.duelo__proyectil--rival::before {
+  left: 10px;
+  background: linear-gradient(to left,
+      transparent,
+      currentColor);
+}
+
+/* Fase 1: los dos hechizos avanzan al centro */
+
+.duelo__magia--lanzamiento .duelo__proyectil--jugador {
+  animation: lanzamiento-jugador 800ms ease-in forwards;
+}
+
+.duelo__magia--lanzamiento .duelo__proyectil--rival {
+  animation: lanzamiento-rival 800ms ease-in forwards;
+}
+
+/* Fases 2 y 3: parten del centro */
+
+.duelo__magia--choque .duelo__proyectil,
+.duelo__magia--impacto .duelo__proyectil {
+  left: 50%;
+}
+
+/* Destello del choque */
+
+.duelo__choque {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff2cf;
+  box-shadow: 0 0 35px 15px #f4d69f;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.duelo__magia--choque .duelo__choque {
+  animation: destello-choque 300ms ease-out forwards;
+}
+
+/* Fase 3: desaparece el hechizo perdedor */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--rival,
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--jugador,
+.duelo__magia--impacto[data-ganador="empate"] .duelo__proyectil {
+  opacity: 0;
+}
+
+/* El ganador continúa hasta el contrario */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--jugador {
+  animation: impacto-jugador 600ms ease-out forwards;
+}
+
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--rival {
+  animation: impacto-rival 600ms ease-out forwards;
+}
+
+/* Recorridos de lanzamiento */
+
+@keyframes lanzamiento-jugador {
+  from {
+    left: 30%;
+  }
+
+  to {
+    left: 50%;
+  }
+}
+
+@keyframes lanzamiento-rival {
+  from {
+    left: 70%;
+  }
+
+  to {
+    left: 50%;
+  }
+}
+
+/* Recorridos de impacto */
+
+@keyframes impacto-jugador {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+
+  to {
+    left: 75%;
+    opacity: 0;
+  }
+}
+
+@keyframes impacto-rival {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+
+  to {
+    left: 25%;
+    opacity: 0;
+  }
+}
+
+/* Expansión del destello */
+
+@keyframes destello-choque {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3);
+  }
+}
+
+/* Ajustes de los proyectiles en móvil */
+
+@media (max-width: 700px) {
+  .duelo__proyectil {
+    width: 14px;
+    height: 14px;
+    box-shadow:
+      0 0 8px 3px currentColor,
+      0 0 20px 5px currentColor;
+  }
+
+  .duelo__proyectil::before {
+    top: 4px;
+    width: 35px;
+    height: 6px;
+  }
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .duelo__magia .duelo__proyectil {
+    animation: none;
+    left: 50%;
+    box-shadow: 0 0 5px 2px currentColor;
+  }
+
+  .duelo__magia .duelo__proyectil::before,
+  .duelo__magia .duelo__choque {
+    display: none;
+  }
+}

@@ -11,19 +11,19 @@ function Inicio({ cambiarPantalla, experiencia }) {
                 <strong>{experiencia} PX</strong>
             </p>
 
-            <div className="inicio_acciones">
+            <div className="inicio__acciones">
                 <button
+                    className="inicio__boton inicio__boton--principal"
                     type="button"
                     onClick={() => cambiarPantalla("seleccion")}
-                    className="inicio__boton inicio__boton--principal"
                 >
                     Empezar un duelo
                 </button>
 
                 <button
+                    className="inicio__boton"
                     type="button"
                     onClick={() => cambiarPantalla("hechizos")}
-                    className="inicio__boton"
                 >
                     Libro de hechizos
                 </button>

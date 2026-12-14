@@ -1,3 +1,16 @@
+/* Variables de la página */
+
+.inicio {
+  --inicio-fondo: #0b111c;
+  --inicio-texto: #eee6d6;
+  --inicio-texto-secundario: #b6bfce;
+  --inicio-dorado: #d7b775;
+  --inicio-dorado-claro: #e8ca8e;
+  --inicio-borde: #d7b77566;
+}
+
+/* Estructura */
+
 .inicio {
   display: flex;
   flex-direction: column;
@@ -7,14 +20,16 @@
   padding: 3rem 1.5rem;
   background:
     radial-gradient(ellipse at top, #263752 0%, transparent 65%),
-    #0b111c;
-  color: #eee6d6;
+    var(--inicio-fondo);
+  color: var(--inicio-texto);
   text-align: center;
 }
 
+/* Título y textos */
+
 .inicio h1 {
   margin: 0 0 1rem;
-  color: #d7b775;
+  color: var(--inicio-dorado);
   font-family: Georgia, serif;
   font-size: clamp(3rem, 9vw, 7rem);
   font-weight: 400;
@@ -33,24 +48,24 @@
   gap: 0.4rem;
   margin: 1.5rem 0 0;
   padding: 1rem 2rem;
-  border-top: 1px solid #d7b77566;
-  border-bottom: 1px solid #d7b77566;
+  border-top: 1px solid var(--inicio-borde);
+  border-bottom: 1px solid var(--inicio-borde);
 }
 
 .inicio__experiencia span {
-  color: #b6bfce;
+  color: var(--inicio-texto-secundario);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .inicio__experiencia strong {
-  color: #d7b775;
+  color: var(--inicio-dorado);
   font-size: 1.5rem;
   font-weight: 400;
 }
 
-/* Botones */
+/* Distribución de acciones */
 
 .inicio__acciones {
   display: flex;
@@ -60,12 +75,14 @@
   margin-top: 2rem;
 }
 
+/* Botones */
+
 .inicio__boton {
   padding: 1rem 1.5rem;
-  border: 1px solid #d7b775;
+  border: 1px solid var(--inicio-dorado);
   border-radius: 4px;
   background: transparent;
-  color: #eee6d6;
+  color: var(--inicio-texto);
   font: inherit;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.2s;
@@ -77,15 +94,29 @@
 }
 
 .inicio__boton:focus-visible {
-  outline: 2px solid #eee6d6;
-  outline-offset: 4px;
+  outline: 2px solid var(--inicio-texto);
+  outline-offset: 2px;
 }
 
+/* Botón principal */
+
 .inicio__boton--principal {
-  background: #d7b775;
-  color: #0b111c;
+  background: var(--inicio-dorado);
+  color: var(--inicio-fondo);
 }
 
 .inicio__boton--principal:hover {
-  background: #e8ca8e;
+  background: var(--inicio-dorado-claro);
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio__boton {
+    transition: none;
+  }
+
+  .inicio__boton:hover {
+    transform: none;
+  }
 }

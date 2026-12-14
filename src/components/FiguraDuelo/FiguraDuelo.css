@@ -1,0 +1,38 @@
+.figura-duelo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 8px #0006);
+}
+
+.figura-duelo__cuerpo {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.figura-duelo__cara {
+    position: absolute;
+    top: 11%;
+    left: 32%;
+    width: 35%;
+    height: 28%;
+    border: 2px solid #c8ad76;
+    border-radius: 45% 45% 40% 40%;
+    background: #273448;
+    object-fit: cover;
+    object-position: center 20%;
+    transform: rotate(-4deg);
+}
+
+/* Invertimos todo el personaje para que mire al contrario. */
+
+.figura-duelo--rival {
+    transform: scaleX(-1);
+}
+
+/* Corregimos la foto para que no se vea invertida. */
+
+.figura-duelo--rival .figura-duelo__cara {
+    transform: scaleX(-1) rotate(-4deg);
+}

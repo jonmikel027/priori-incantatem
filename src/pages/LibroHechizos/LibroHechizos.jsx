@@ -7,10 +7,6 @@ function LibroHechizos({ cambiarPantalla }) {
             <div className="libro__contenido">
                 <header className="libro__cabecera">
                     <div>
-                        <span className="libro__etiqueta">
-                            Conocimiento mágico
-                        </span>
-
                         <h1>Libro de hechizos</h1>
 
                         <p>

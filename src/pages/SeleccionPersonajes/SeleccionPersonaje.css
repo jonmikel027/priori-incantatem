@@ -1,163 +1,60 @@
+/* Variables de la página */
+
+.seleccion {
+  --seleccion-fondo: #0b111c;
+  --seleccion-panel: #152033;
+  --seleccion-texto: #eee6d6;
+  --seleccion-texto-secundario: #b6bfce;
+  --seleccion-dorado: #d7b775;
+  --seleccion-dorado-claro: #e8ca8e;
+  --seleccion-borde: #c8ad7660;
+  --seleccion-ancho: 1200px;
+}
+
+/* Estructura */
+
 .seleccion {
   min-height: 100svh;
   padding: 3rem 1.5rem;
   background:
     radial-gradient(ellipse at top, #263752 0%, transparent 65%),
-    #0b111c;
-  color: #eee6d6;
+    var(--seleccion-fondo);
+  color: var(--seleccion-texto);
 }
+
+/* Título */
 
 .seleccion>h1 {
   margin: 0 0 1rem;
-  color: #d7b775;
+  color: var(--seleccion-dorado);
   font-family: Georgia, serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 400;
 }
 
-/* Filtros */
+/* Volver al inicio */
 
-.seleccion__filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  max-width: 1200px;
-  margin: 2rem auto;
-}
-
-.seleccion__campo {
-  display: flex;
-  flex: 1 1 240px;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.seleccion__campo label {
-  color: #d7b775;
-  font-size: 0.9rem;
-}
-
-.seleccion__campo input,
-.seleccion__campo select {
-  width: 100%;
-  padding: 0.9rem 1rem;
-  border: 1px solid #d7b77566;
-  border-radius: 4px;
-  background: #152033;
-  color: #eee6d6;
-  font: inherit;
-}
-
-.seleccion__campo input:focus-visible,
-.seleccion__campo select:focus-visible {
-  outline: 2px solid #d7b775;
-  outline-offset: 3px;
-}
-
-/* Lista y tarjetas */
-
-.seleccion__lista {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(0, 320px));
-  justify-content: center;
-  align-items: start;
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 2rem auto 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (max-width: 367px) {
-  .seleccion__lista {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.seleccion__tarjeta {
-  padding: 1.5rem;
-  border: 1px solid #d7b77555;
-  border-radius: 8px;
-  background: #152033;
-  text-align: center;
-}
-
-.seleccion__retrato {
-  position: relative;
-}
-
-.seleccion__foto {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 4px;
-  background: #0b111c;
-  object-fit: cover;
-  object-position: top;
-}
-
-.seleccion__distintivo {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
-  left: 0.5rem;
-  padding: 0.5rem;
-  border-radius: 4px;
-  background: #0b111ce6;
-  color: #d7b775;
-  font-size: 0.8rem;
-}
-
-.seleccion__escuela {
-  margin: 0 0 1rem;
-  color: #b6bfce;
-  font-size: 0.85rem;
-}
-
-.seleccion__tarjeta h2 {
-  margin: 1rem 0;
-  color: #eee6d6;
-  font-family: Georgia, serif;
-  font-size: 1.4rem;
-  font-weight: 400;
-}
-
-.seleccion__tarjeta--seleccionada {
-  border-color: #d7b775;
-  box-shadow: 0 0 0 2px #d7b775;
-}
-
-/* Botón de selección */
-
-.seleccion__elegir {
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid #d7b775;
-  border-radius: 4px;
+.seleccion__volver {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--seleccion-borde);
+  border-radius: 3px;
   background: transparent;
-  color: #d7b775;
+  color: var(--seleccion-dorado);
   font: inherit;
   cursor: pointer;
 }
 
-.seleccion__elegir:hover {
-  background: #d7b775;
-  color: #0b111c;
+.seleccion__volver:hover {
+  border-color: var(--seleccion-dorado);
+  background: #d7b77515;
 }
 
-.seleccion__elegir:focus-visible {
-  outline: 2px solid #eee6d6;
+.seleccion__volver:focus-visible {
+  outline: 2px solid var(--seleccion-texto);
   outline-offset: 4px;
 }
 
-/* Pantallas muy estrechas */
-
-@media (max-width: 300px) {
-  .seleccion__lista {
-    grid-template-columns: minmax(0, 240px);
-  }
-}
+/* Confirmación del personaje elegido */
 
 .seleccion__confirmacion {
   display: flex;
@@ -165,15 +62,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 1200px;
+  max-width: var(--seleccion-ancho);
   margin: 2rem auto;
   padding: 1.25rem 1.5rem;
   border: 1px solid #c8ad7670;
-  background: #152033;
+  background: var(--seleccion-panel);
 }
 
 .seleccion__etiqueta {
-  color: #b6bfce;
+  color: var(--seleccion-texto-secundario);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -186,40 +83,92 @@
   font-size: 1.5rem;
 }
 
+/* Empezar duelo */
+
 .seleccion__empezar {
   padding: 0.9rem 1.5rem;
-  border: 1px solid #d7b775;
-  background: #d7b775;
+  border: 1px solid var(--seleccion-dorado);
+  background: var(--seleccion-dorado);
   color: #101720;
   font: inherit;
   cursor: pointer;
 }
 
 .seleccion__empezar:hover {
-  background: #e8ca8e;
+  background: var(--seleccion-dorado-claro);
 }
 
 .seleccion__empezar:focus-visible {
-  outline: 2px solid #eee6d6;
+  outline: 2px solid var(--seleccion-texto);
   outline-offset: 4px;
 }
 
-.seleccion__volver {
-  padding: 0.7rem 1rem;
-  border: 1px solid #c8ad7660;
-  border-radius: 3px;
-  background: transparent;
-  color: #d7b775;
+/* Filtros */
+
+.seleccion__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: var(--seleccion-ancho);
+  margin: 2rem auto;
+}
+
+.seleccion__campo {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.seleccion__campo label {
+  color: var(--seleccion-dorado);
+  font-size: 0.9rem;
+}
+
+.seleccion__campo input,
+.seleccion__campo select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d7b77566;
+  border-radius: 4px;
+  background: var(--seleccion-panel);
+  color: var(--seleccion-texto);
   font: inherit;
-  cursor: pointer;
 }
 
-.seleccion__volver:hover {
-  border-color: #d7b775;
-  background: #d7b77515;
+.seleccion__campo input:focus-visible,
+.seleccion__campo select:focus-visible {
+  outline: 2px solid var(--seleccion-dorado);
+  outline-offset: 3px;
 }
 
-.seleccion__volver:focus-visible {
-  outline: 2px solid #eee6d6;
-  outline-offset: 4px;
+/* Resultados */
+
+.seleccion__sin-resultados {
+  max-width: var(--seleccion-ancho);
+  margin: 2rem auto;
+  color: var(--seleccion-texto-secundario);
+}
+
+/* Cuadrícula de personajes */
+
+.seleccion__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0, 320px));
+  justify-content: center;
+  align-items: start;
+  gap: 2rem;
+  max-width: var(--seleccion-ancho);
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pantallas estrechas */
+
+@media (max-width: 367px) {
+  .seleccion__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

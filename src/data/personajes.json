@@ -3,8 +3,8 @@
         "id": "harry-potter",
         "nombre": "Harry Potter",
         "casa": "Gryffindor",
-        "descripcion": "El niño que sobrevivió, conocido por enfrentarse a Lord Voldemort.",
         "imagen": "/images/personajes/harry-potter.webp",
+        "imagenCara": "/images/personajes/harry-potter-cara.webp",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
@@ -29,29 +29,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante",
-            "Buscador de quidditch"
-        ],
-        "linaje": "Mestizo",
-        "afiliaciones": [
-            "Hogwarts",
-            "Ejército de Dumbledore",
-            "Orden del Fénix"
-        ],
-        "habilidades": [
-            "Defensa contra las Artes Oscuras",
-            "Encantamiento Patronus",
-            "Vuelo en escoba"
-        ]
+        }
     },
     {
         "id": "hermione-granger",
         "nombre": "Hermione Granger",
         "casa": "Gryffindor",
-        "descripcion": "Bruja brillante que destaca por su inteligencia y dominio de los hechizos.",
         "imagen": "/images/personajes/hermione-granger.webp",
+        "imagenCara": "/images/personajes/hermione-granger-cara.webp",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
@@ -72,27 +57,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante"
-        ],
-        "linaje": "Hija de muggles",
-        "afiliaciones": [
-            "Hogwarts",
-            "Ejército de Dumbledore"
-        ],
-        "habilidades": [
-            "Encantamientos",
-            "Transformaciones",
-            "Preparación de pociones"
-        ]
+        }
     },
     {
         "id": "ron-weasley",
         "nombre": "Ron Weasley",
         "casa": "Gryffindor",
-        "descripcion": "Amigo leal de Harry y Hermione, valiente y experto en ajedrez mágico.",
         "imagen": "/images/personajes/ron-weasley.webp",
+        "imagenCara": "/images/personajes/ron-weasley-cara.webp",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
@@ -113,28 +85,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante",
-            "Guardián de quidditch"
-        ],
-        "linaje": "Sangre pura",
-        "afiliaciones": [
-            "Hogwarts",
-            "Ejército de Dumbledore"
-        ],
-        "habilidades": [
-            "Ajedrez mágico",
-            "Defensa contra las Artes Oscuras",
-            "Vuelo en escoba"
-        ]
+        }
     },
     {
         "id": "albus-dumbledore",
         "nombre": "Albus Dumbledore",
         "casa": "Gryffindor",
-        "descripcion": "Director de Hogwarts y uno de los magos más poderosos de su época.",
         "imagen": "/images/personajes/albus-dumbledore.webp",
+        "imagenCara": "/images/personajes/albus-dumbledore-cara.webp",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
@@ -155,29 +113,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Director de Hogwarts",
-            "Profesor de Transformaciones"
-        ],
-        "linaje": "Mestizo",
-        "afiliaciones": [
-            "Hogwarts",
-            "Orden del Fénix"
-        ],
-        "habilidades": [
-            "Magia avanzada",
-            "Transformaciones",
-            "Alquimia",
-            "Duelo mágico"
-        ]
+        }
     },
     {
         "id": "severus-snape",
         "nombre": "Severus Snape",
         "casa": "Slytherin",
-        "descripcion": "Maestro de pociones y experto en oclumancia con un pasado lleno de secretos.",
         "imagen": "/images/personajes/severus-snape.webp",
+        "imagenCara": "/images/personajes/severus-snape-cara.webp",
         "emblemas": [
             {
                 "nombre": "Slytherin",
@@ -202,31 +145,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Profesor de Pociones",
-            "Profesor de Defensa contra las Artes Oscuras",
-            "Director de Hogwarts"
-        ],
-        "linaje": "Mestizo",
-        "afiliaciones": [
-            "Hogwarts",
-            "Orden del Fénix",
-            "Mortífagos"
-        ],
-        "habilidades": [
-            "Preparación de pociones",
-            "Oclumancia",
-            "Legeremancia",
-            "Creación de hechizos"
-        ]
+        }
     },
     {
         "id": "lord-voldemort",
         "nombre": "Lord Voldemort",
         "casa": "Slytherin",
-        "descripcion": "Mago tenebroso que busca la inmortalidad y el dominio del mundo mágico.",
         "imagen": "/images/personajes/lord-voldemort.webp",
+        "imagenCara": "/images/personajes/lord-voldemort-cara.webp",
         "emblemas": [
             {
                 "nombre": "Slytherin",
@@ -243,27 +169,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Líder de los mortífagos"
-        ],
-        "linaje": "Mestizo",
-        "afiliaciones": [
-            "Mortífagos"
-        ],
-        "habilidades": [
-            "Artes Oscuras",
-            "Lengua pársel",
-            "Legeremancia",
-            "Duelo mágico"
-        ]
+        }
     },
     {
         "id": "draco-malfoy",
         "nombre": "Draco Malfoy",
         "casa": "Slytherin",
-        "descripcion": "Rival de Harry en Hogwarts, criado en una familia de sangre pura.",
         "imagen": "/images/personajes/draco-malfoy.webp",
+        "imagenCara": "/images/personajes/draco-malfoy-cara.webp",
         "emblemas": [
             {
                 "nombre": "Slytherin",
@@ -284,28 +197,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante",
-            "Buscador de quidditch"
-        ],
-        "linaje": "Sangre pura",
-        "afiliaciones": [
-            "Hogwarts",
-            "Mortífagos"
-        ],
-        "habilidades": [
-            "Oclumancia",
-            "Preparación de pociones",
-            "Vuelo en escoba"
-        ]
+        }
     },
     {
         "id": "luna-lovegood",
         "nombre": "Luna Lovegood",
         "casa": "Ravenclaw",
-        "descripcion": "Bruja de ideas singulares, observadora y fiel a sus amigos.",
         "imagen": "/images/personajes/luna-lovegood.webp",
+        "imagenCara": "/images/personajes/luna-lovegood-cara.webp",
         "emblemas": [
             {
                 "nombre": "Ravenclaw",
@@ -326,28 +225,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante",
-            "Naturalista"
-        ],
-        "linaje": "Sangre pura",
-        "afiliaciones": [
-            "Hogwarts",
-            "Ejército de Dumbledore"
-        ],
-        "habilidades": [
-            "Encantamiento Patronus",
-            "Defensa contra las Artes Oscuras",
-            "Conocimiento de criaturas mágicas"
-        ]
+        }
     },
     {
         "id": "cedric-diggory",
         "nombre": "Cedric Diggory",
         "casa": "Hufflepuff",
-        "descripcion": "Campeón de Hogwarts en el Torneo de los Tres Magos, reconocido por su nobleza.",
         "imagen": "/images/personajes/cedric-diggory.webp",
+        "imagenCara": "/images/personajes/cedric-diggory-cara.webp",
         "emblemas": [
             {
                 "nombre": "Hufflepuff",
@@ -364,28 +249,14 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Estudiante",
-            "Buscador de quidditch",
-            "Capitán de quidditch"
-        ],
-        "linaje": "Sangre pura",
-        "afiliaciones": [
-            "Hogwarts"
-        ],
-        "habilidades": [
-            "Transformaciones",
-            "Encantamientos",
-            "Vuelo en escoba"
-        ]
+        }
     },
     {
         "id": "sirius-black",
         "nombre": "Sirius Black",
         "casa": "Gryffindor",
-        "descripcion": "Padrino de Harry y miembro de la Orden del Fénix capaz de transformarse en perro.",
         "imagen": "/images/personajes/sirius-black.webp",
+        "imagenCara": "/images/personajes/sirius-black-cara.webp",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
@@ -406,19 +277,6 @@
             "ofensivo": "expulso",
             "defensivo": "protego",
             "aturdidor": "desmaius"
-        },
-        "ocupaciones": [
-            "Miembro de la Orden del Fénix"
-        ],
-        "linaje": "Sangre pura",
-        "afiliaciones": [
-            "Orden del Fénix",
-            "Merodeadores"
-        ],
-        "habilidades": [
-            "Transformación animaga",
-            "Duelo mágico",
-            "Defensa contra las Artes Oscuras"
-        ]
+        }
     }
 ]

@@ -1,6 +1,4 @@
-- Hehcizos que puede jugar el rival: desbloqueados
-- Hechizos que puede jugar el jugador: desbloqueados
-
-- Poner a personajes hechizos favoritos (predeterminados)
+- resetear experiencia
+- ordenar hechizos y maldiciones
+- musica y voces
 - 
-- Poner epxeriencia tras combate para desbloquear hechizos

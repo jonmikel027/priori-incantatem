@@ -5,8 +5,6 @@ import SeleccionPersonaje from "./pages/SeleccionPersonajes/SeleccionPersonaje";
 import Duelo from "./pages/Duelo/Duelo";
 import LibroHechizos from "./pages/LibroHechizos/LibroHechizos";
 
-import "./App.css";
-
 function App() {
   const [pantalla, setPantalla] = useState("inicio");
   const [personajeSeleccionado, setPersonajeSeleccionado] = useState(null);
