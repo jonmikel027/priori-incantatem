@@ -36,10 +36,11 @@ function SeleccionPersonaje({
             <p>Empuña la varita, acepta el desafío y demuestra tu magia.</p>
 
             <button
+                className="seleccion__volver"
                 type="button"
                 onClick={() => cambiarPantalla("inicio")}
             >
-                Volver al inicio
+                ← Volver al inicio
             </button>
 
             {personajeSeleccionado && (

@@ -203,3 +203,23 @@
   outline: 2px solid #eee6d6;
   outline-offset: 4px;
 }
+
+.seleccion__volver {
+  padding: 0.7rem 1rem;
+  border: 1px solid #c8ad7660;
+  border-radius: 3px;
+  background: transparent;
+  color: #d7b775;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seleccion__volver:hover {
+  border-color: #d7b775;
+  background: #d7b77515;
+}
+
+.seleccion__volver:focus-visible {
+  outline: 2px solid #eee6d6;
+  outline-offset: 4px;
+}
