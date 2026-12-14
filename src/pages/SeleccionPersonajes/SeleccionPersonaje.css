@@ -59,13 +59,20 @@
 
 .seleccion__lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 240px);
+  grid-template-columns: repeat(auto-fill, minmax(0, 320px));
   justify-content: center;
-  gap: 1.5rem;
+  align-items: start;
+  gap: 2rem;
   max-width: 1200px;
   margin: 2rem auto 0;
   padding: 0;
   list-style: none;
+}
+
+@media (max-width: 367px) {
+  .seleccion__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .seleccion__tarjeta {
@@ -150,4 +157,49 @@
   .seleccion__lista {
     grid-template-columns: minmax(0, 240px);
   }
+}
+
+.seleccion__confirmacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #c8ad7670;
+  background: #152033;
+}
+
+.seleccion__etiqueta {
+  color: #b6bfce;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.seleccion__confirmacion p {
+  margin: 0.3rem 0 0;
+  color: #e8d7af;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.seleccion__empezar {
+  padding: 0.9rem 1.5rem;
+  border: 1px solid #d7b775;
+  background: #d7b775;
+  color: #101720;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seleccion__empezar:hover {
+  background: #e8ca8e;
+}
+
+.seleccion__empezar:focus-visible {
+  outline: 2px solid #eee6d6;
+  outline-offset: 4px;
 }
