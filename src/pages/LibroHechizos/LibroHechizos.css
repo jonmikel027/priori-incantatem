@@ -1,0 +1,173 @@
+/* Página */
+
+.libro {
+    min-height: 100svh;
+    padding: 3rem 1.5rem;
+    background:
+        radial-gradient(ellipse at top, #263752 0%, transparent 65%),
+        #0b111c;
+    color: #eee6d6;
+}
+
+.libro,
+.libro * {
+    box-sizing: border-box;
+}
+
+.libro__contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabecera */
+
+.libro__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.libro__etiqueta {
+    color: #b6bfce;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.libro__cabecera h1 {
+    margin: 0.75rem 0 1rem;
+    color: #d7b775;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+}
+
+.libro__cabecera p {
+    margin: 0;
+    color: #b6bfce;
+    line-height: 1.6;
+}
+
+/* Volver al inicio */
+
+.libro__volver {
+    padding: 0.7rem 1rem;
+    border: 1px solid #c8ad7660;
+    border-radius: 3px;
+    background: transparent;
+    color: #d7b775;
+    font: inherit;
+    cursor: pointer;
+}
+
+.libro__volver:hover {
+    border-color: #d7b775;
+    background: #d7b77515;
+}
+
+.libro__volver:focus-visible {
+    outline: 2px solid #eee6d6;
+    outline-offset: 4px;
+}
+
+/* Catálogo */
+
+.libro__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(0, 300px));
+    justify-content: center;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.libro__hechizo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 2rem 1.5rem 1.5rem;
+    border: 1px solid #c8ad7650;
+    border-top: 3px solid var(--color-hechizo);
+    background: linear-gradient(145deg, #1c293c, #111a28);
+    box-shadow: 0 12px 25px #0004;
+    text-align: center;
+}
+
+/* Imagen */
+
+.libro__medallon {
+    display: grid;
+    place-items: center;
+    width: 130px;
+    height: 130px;
+    margin-bottom: 1.5rem;
+    border: 3px solid #9c855b;
+    border-radius: 50%;
+    background: radial-gradient(circle, #263242, #101720);
+    box-shadow:
+        inset 0 0 0 2px var(--color-hechizo),
+        0 6px 12px #0007;
+}
+
+.libro__medallon img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 5px var(--color-hechizo));
+}
+
+/* Tipo, nombre y descripción */
+
+.libro__tipo {
+    color: var(--color-hechizo);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.libro__hechizo h2 {
+    margin: 0.6rem 0 1rem;
+    color: #eee0c4;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.libro__descripcion {
+    flex-grow: 1;
+    margin: 0 0 1.5rem;
+    color: #b6bfce;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Casilla de daño */
+
+.libro__danio {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-hechizo);
+    border-radius: 3px;
+    background: #0b111c;
+    color: var(--color-hechizo);
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+}
+
+/* Móvil */
+
+@media (max-width: 347px) {
+    .libro__lista {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
