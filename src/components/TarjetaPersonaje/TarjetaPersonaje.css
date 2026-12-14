@@ -1,0 +1,302 @@
+/* Estructura y marco */
+
+.tarjeta-personaje {
+    --color-casa: #566477;
+    --fondo-casa: #202936;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 2px solid #8e7953;
+    background:
+        linear-gradient(135deg, #c8ad7626, transparent 35%),
+        #151d27;
+    color: #eee6d6;
+    box-shadow:
+        inset 0 0 0 3px #101720,
+        inset 0 0 0 5px #b29a684f,
+        0 12px 25px #0006;
+    text-align: center;
+}
+
+.tarjeta-personaje,
+.tarjeta-personaje * {
+    box-sizing: border-box;
+}
+
+.tarjeta-personaje::after {
+    position: absolute;
+    inset: 6px;
+    border: 1px solid #c8ad7635;
+    content: "";
+    pointer-events: none;
+}
+
+.tarjeta-personaje--seleccionada {
+    outline: 3px solid #e8ca8e;
+    outline-offset: 4px;
+}
+
+/* Colores de casa */
+
+.tarjeta-personaje[data-casa="Gryffindor"] {
+    --color-casa: #813b42;
+    --fondo-casa: #341b26;
+}
+
+.tarjeta-personaje[data-casa="Slytherin"] {
+    --color-casa: #376e59;
+    --fondo-casa: #182e28;
+}
+
+.tarjeta-personaje[data-casa="Ravenclaw"] {
+    --color-casa: #3e658c;
+    --fondo-casa: #18263c;
+}
+
+.tarjeta-personaje[data-casa="Hufflepuff"] {
+    --color-casa: #9c7d31;
+    --fondo-casa: #342b1a;
+}
+
+/* Nombre */
+
+.tarjeta-personaje__cabecera {
+    display: grid;
+    place-items: center;
+    min-height: 72px;
+    margin-bottom: 10px;
+    padding: 12px 8px;
+    border: 1px solid #c8ad76;
+    background: linear-gradient(#101720, var(--fondo-casa));
+    box-shadow: inset 0 0 0 3px #0005;
+}
+
+.tarjeta-personaje__cabecera h2 {
+    margin: 0;
+    color: #f0e2c7;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Retrato */
+
+.tarjeta-personaje__retrato {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #c8ad7665;
+    background:
+        radial-gradient(ellipse at top, #52657b55, transparent 65%),
+        var(--fondo-casa);
+}
+
+.tarjeta-personaje__retrato::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            #0b111c99,
+            transparent 35%);
+    content: "";
+    pointer-events: none;
+}
+
+.tarjeta-personaje__foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Emblemas */
+
+.tarjeta-personaje__emblemas {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 5px;
+    max-width: calc(100% - 115px);
+}
+
+.tarjeta-personaje__emblema {
+    width: 25px;
+    height: 32px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 4px #000b);
+}
+
+.tarjeta-personaje__emblema:first-child {
+    width: 38px;
+    height: 46px;
+}
+
+/* Hechizos */
+
+.tarjeta-personaje__hechizos {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    right: 6px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 88px;
+}
+
+.tarjeta-personaje__hechizo {
+    --color-hechizo: #d7b775;
+
+    text-align: center;
+}
+
+.tarjeta-personaje__hechizo:nth-child(2) {
+    transform: translateX(-8px);
+}
+
+.tarjeta-personaje__medallon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    border: 3px solid #9c855b;
+    border-radius: 50%;
+    background: radial-gradient(circle, #263242, #101720);
+    box-shadow:
+        inset 0 0 0 2px var(--color-hechizo),
+        0 4px 8px #0008;
+}
+
+.tarjeta-personaje__medallon::before {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    color: #c8ad76;
+    font-size: 16px;
+    content: "✦";
+    transform: translateX(-50%);
+}
+
+.tarjeta-personaje__medallon img {
+    display: block;
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px var(--color-hechizo));
+}
+
+.tarjeta-personaje__nombre-hechizo {
+    position: relative;
+    display: block;
+    margin-top: -3px;
+    padding: 4px 2px;
+    border: 1px solid #9c855b;
+    background: linear-gradient(#27303a, #10171f);
+    color: #eee0c4;
+    font-family: Georgia, serif;
+    font-size: 0.75rem;
+    line-height: 1.1;
+}
+
+.tarjeta-personaje__tipo-hechizo {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-hechizo);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Vidas y recompensa */
+
+.tarjeta-personaje__estadisticas {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.tarjeta-personaje__vidas {
+    position: relative;
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+}
+
+.tarjeta-personaje__vidas svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 4px #0008);
+}
+
+.tarjeta-personaje__vidas strong {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    left: 0;
+    color: #fff4d6;
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    line-height: 1;
+    text-shadow: 0 2px 2px #000;
+}
+
+.tarjeta-personaje__experiencia {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarjeta-personaje__experiencia strong {
+    color: #e8d7af;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.tarjeta-personaje__experiencia span {
+    color: #aab1be;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Selección */
+
+.tarjeta-personaje__elegir {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.8rem;
+    border: 1px solid #b29864;
+    background: linear-gradient(var(--color-casa), var(--fondo-casa));
+    color: #f4e5c7;
+    box-shadow: inset 0 0 0 3px #0003;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tarjeta-personaje__elegir:hover,
+.tarjeta-personaje__elegir[aria-pressed="true"] {
+    background: #d7b775;
+    color: #101720;
+}
+
+.tarjeta-personaje__elegir:focus-visible {
+    outline: 2px solid #eee6d6;
+    outline-offset: 4px;
+}

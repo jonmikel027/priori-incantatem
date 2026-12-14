@@ -1,5 +1,6 @@
 import { useState } from "react";
 import personajes from "../../data/personajes.json";
+import TarjetaPersonaje from "../../components/TarjetaPersonaje/TarjetaPersonaje";
 import "./SeleccionPersonaje.css";
 
 function SeleccionPersonaje({
@@ -42,10 +43,16 @@ function SeleccionPersonaje({
             </button>
 
             {personajeSeleccionado && (
-                <div>
-                    <p>Has elegido a {personajeSeleccionado.nombre}</p>
+                <div className="seleccion__confirmacion">
+                    <div>
+                        <span className="seleccion__etiqueta">
+                            Tu duelista
+                        </span>
+                        <p>{personajeSeleccionado.nombre}</p>
+                    </div>
 
                     <button
+                        className="seleccion__empezar"
                         type="button"
                         onClick={() => cambiarPantalla("duelo")}
                     >
@@ -98,37 +105,12 @@ function SeleccionPersonaje({
 
             <ul className="seleccion__lista">
                 {personajesOrdenados.map((personaje) => (
-                    <li
-                        key={personaje.id}
-                        className={`seleccion__tarjeta ${personajeSeleccionado?.id === personaje.id
-                            ? "seleccion__tarjeta--seleccionada"
-                            : ""
-                            }`}
-                    >
-                        <div className="seleccion__retrato">
-                            <img
-                                className="seleccion__foto"
-                                src={personaje.imagen}
-                                alt={personaje.nombre}
-                            />
-
-                            <span className="seleccion__distintivo">
-                                {personaje.casa ?? "Otra escuela / Casa desconocida"}
-                            </span>
-                        </div>
-
-                        <h2>{personaje.nombre}</h2>
-
-                        <button
-                            className="seleccion__elegir"
-                            aria-pressed={
-                                personajeSeleccionado?.id === personaje.id
-                            }
-                            type="button"
-                            onClick={() => seleccionarPersonaje(personaje)}
-                        >
-                            Elegir
-                        </button>
+                    <li key={personaje.id}>
+                        <TarjetaPersonaje
+                            personaje={personaje}
+                            seleccionada={personajeSeleccionado?.id === personaje.id}
+                            seleccionarPersonaje={seleccionarPersonaje}
+                        />
                     </li>
                 ))}
             </ul>

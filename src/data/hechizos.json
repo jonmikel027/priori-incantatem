@@ -4,6 +4,8 @@
         "nombre": "Expulso",
         "tipo": "ofensivo",
         "descripcion": "Provoca una explosión.",
+        "imagen": "/images/hechizos/expulso.webp",
+        "color": "#EF4444",
         "danio": 1
     },
     {
@@ -11,6 +13,8 @@
         "nombre": "Protego",
         "tipo": "defensivo",
         "descripcion": "Crea un escudo mágico.",
+        "imagen": "/images/hechizos/protego.webp",
+        "color": "#3B82F6",
         "danio": 1
     },
     {
@@ -18,6 +22,8 @@
         "nombre": "Desmaius",
         "tipo": "aturdidor",
         "descripcion": "Aturde al objetivo.",
+        "imagen": "/images/hechizos/desmaius.webp",
+        "color": "#F59E0B",
         "danio": 1
     }
 ]
