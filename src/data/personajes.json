@@ -23,8 +23,8 @@
                 "imagen": "/images/emblemas/orden-fenix.webp"
             }
         ],
-        "vidas": 3,
-        "experiencia": 100,
+        "vidas": 5,
+        "experiencia": 300,
         "hechizos": {
             "ofensivo": "expulso",
             "defensivo": "protego",
