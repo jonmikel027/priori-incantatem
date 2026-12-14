@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 
-import personajes from "../data/personajes.json";
-import hechizos from "../data/hechizos.json";
-import { obtenerClima } from "../services/clima.js";
+import personajes from "../../data/personajes.json";
+import hechizos from "../../data/hechizos.json";
+import { obtenerClima } from "../../services/clima.js";
+
+import "./Duelo.css";
+
 
 function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
 
-    const victoriasNecesarias = 2;
     const rivalesDisponibles = personajes.filter((personaje) => personaje.id !== personajeSeleccionado.id);
 
     const [rival] = useState(() => {
@@ -22,15 +24,14 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
     const [tipoHechizoRival, setTipoHechizoRival] = useState(null);
     const [hechizoRival, setHechizoRival] = useState(null);
     const [resultadoRonda, setResultadoRonda] = useState("");
-    const [puntosJugador, setPuntosJugador] = useState(0);
-    const [puntosRival, setPuntosRival] = useState(0);
+    const [vidasJugador, setVidasJugador] = useState(personajeSeleccionado.vidas);
+    const [vidasRival, setVidasRival] = useState(rival.vidas);
     const [codigoClima, setCodigoClima] = useState(null);
     const [errorClima, setErrorClima] = useState("");
 
-    const dueloTerminado = puntosRival >= victoriasNecesarias || puntosJugador >= victoriasNecesarias;
-
-    const experienciaVictoria = 100;
-    const experienciaDerrota = 25;
+    const dueloTerminado = vidasJugador <= 0 || vidasRival <= 0;
+    const experienciaVictoria = rival.experiencia;
+    const experienciaDerrota = Math.floor(rival.experiencia * 0.25);
 
     useEffect(() => {
         let activo = true;
@@ -58,43 +59,40 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
     }, []);
 
     function jugarRonda(tipoHechizo) {
-
         if (dueloTerminado) {
             return;
         }
 
+        // Obtener el hechizo asignado al jugador.
+        const idHechizoJugador = personajeSeleccionado.hechizos[tipoHechizo];
+
+        const hechizoActualJugador = hechizos.find(
+            (hechizo) => hechizo.id === idHechizoJugador
+        );
+
         setTipoHechizoElegido(tipoHechizo);
+        setHechizoJugador(hechizoActualJugador);
 
-        const hechizosDisponibles = hechizos.filter(
-            (hechizo) => hechizo.tipo === tipoHechizo
-        );
-
-        const indiceHechizoAleatorio = Math.floor(
-            Math.random() * hechizosDisponibles.length
-        );
-
-        const hechizoAleatorio = hechizosDisponibles[indiceHechizoAleatorio];
-
-        setHechizoJugador(hechizoAleatorio);
-
+        // Sortear el tipo que utilizará el rival.
         const tiposHechizoDisponibles = ["ofensivo", "defensivo", "aturdidor"];
-        const indiceAleatorio = Math.floor(Math.random() * tiposHechizoDisponibles.length);
+
+        const indiceAleatorio = Math.floor(
+            Math.random() * tiposHechizoDisponibles.length
+        );
+
         const tipoHechizoRivalActual = tiposHechizoDisponibles[indiceAleatorio];
 
+        // Obtener el hechizo asignado al rival para ese tipo.
+        const idHechizoRival = rival.hechizos[tipoHechizoRivalActual];
+
+        const hechizoActualRival = hechizos.find(
+            (hechizo) => hechizo.id === idHechizoRival
+        );
+
         setTipoHechizoRival(tipoHechizoRivalActual);
+        setHechizoRival(hechizoActualRival);
 
-        const hechizosDisponiblesRival = hechizos.filter(
-            (hechizo) => hechizo.tipo === tipoHechizoRivalActual
-        );
-
-        const indiceHechizoRival = Math.floor(
-            Math.random() * hechizosDisponiblesRival.length
-        );
-
-        const hechizoAleatorioRival = hechizosDisponiblesRival[indiceHechizoRival];
-
-        setHechizoRival(hechizoAleatorioRival);
-
+        // Resolver la ronda.
         if (tipoHechizo === tipoHechizoRivalActual) {
             setResultadoRonda("Empate");
         } else if (
@@ -102,26 +100,44 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
             (tipoHechizo === "aturdidor" && tipoHechizoRivalActual === "defensivo") ||
             (tipoHechizo === "ofensivo" && tipoHechizoRivalActual === "aturdidor")
         ) {
-            setResultadoRonda("Has ganado la ronda");
-            setPuntosJugador((puntosAnteriores) => puntosAnteriores + 1);
+            const vidasRestantesRival = Math.max(
+                0,
+                vidasRival - hechizoActualJugador.danio
+            );
 
-            if (puntosJugador + 1 >= victoriasNecesarias) {
+            setVidasRival(vidasRestantesRival);
+            setResultadoRonda(
+                "Has ganado la ronda y causado " +
+                hechizoActualJugador.danio +
+                " de daño"
+            );
+
+            if (vidasRestantesRival === 0) {
                 sumarExperiencia(experienciaVictoria);
             }
-
         } else {
-            setResultadoRonda(rival.nombre + " ha ganado la ronda");
-            setPuntosRival((puntosAnteriores) => puntosAnteriores + 1);
+            const vidasRestantesJugador = Math.max(
+                0,
+                vidasJugador - hechizoActualRival.danio
+            );
 
-            if (puntosRival + 1 >= victoriasNecesarias) {
+            setVidasJugador(vidasRestantesJugador);
+            setResultadoRonda(
+                rival.nombre +
+                " ha ganado la ronda y causado " +
+                hechizoActualRival.danio +
+                " de daño"
+            );
+
+            if (vidasRestantesJugador === 0) {
                 sumarExperiencia(experienciaDerrota);
             }
         }
     }
 
     function reiniciarDuelo() {
-        setPuntosJugador(0);
-        setPuntosRival(0);
+        setVidasJugador(personajeSeleccionado.vidas);
+        setVidasRival(rival.vidas);
         setTipoHechizoElegido(null);
         setTipoHechizoRival(null);
         setResultadoRonda("");
@@ -142,7 +158,8 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
             <h1>Duelo</h1>
             <p>Tu personaje: {personajeSeleccionado.nombre}</p>
             <p>Tu rival: {rival.nombre}</p>
-            <p>Marcador: {puntosJugador} - {puntosRival}</p>
+            <p>Tus vidas: {vidasJugador} / {personajeSeleccionado.vidas}</p>
+            <p>Vidas del rival: {vidasRival} / {rival.vidas}</p>
             <p>Ambiente: {ambiente}</p>
             {errorClima ? (
                 <p>No se pudo consultar el clima: {errorClima}</p>
@@ -193,9 +210,9 @@ function Duelo({ personajeSeleccionado, cambiarPantalla, sumarExperiencia }) {
 
             {dueloTerminado && (
                 <p>
-                    {puntosJugador >= victoriasNecesarias
+                    {vidasRival <= 0
                         ? "Has ganado el duelo"
-                        : rival.nombre + "ha ganado el duelo"}
+                        : rival.nombre + " ha ganado el duelo"}
                 </p>
             )}
 

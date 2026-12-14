@@ -1,4 +1,6 @@
-import hechizos from "../data/hechizos.json";
+import hechizos from "../../data/hechizos.json";
+import "./LibroHechizos.css";
+
 
 function LibroHechizos({ cambiarPantalla }) {
     return (

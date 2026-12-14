@@ -1,0 +1,22 @@
+.duelo {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Ambientes según el clima */
+
+.duelo--despejado {
+  background: #e8f4ff;
+  color: #172b45;
+}
+
+.duelo--nublado {
+  background: #d3d8df;
+  color: #202733;
+}
+
+.duelo--mal-tiempo {
+  background: #202c40;
+  color: #f0f4fa;
+}

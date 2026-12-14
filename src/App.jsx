@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
-import Inicio from "./pages/Inicio";
-import SeleccionPersonaje from "./pages/SeleccionPersonaje";
-import Duelo from "./pages/Duelo";
-import LibroHechizos from "./pages/LibroHechizos";
+import Inicio from "./pages/Inicio/Inicio";
+import SeleccionPersonaje from "./pages/SeleccionPersonajes/SeleccionPersonaje";
+import Duelo from "./pages/Duelo/Duelo";
+import LibroHechizos from "./pages/LibroHechizos/LibroHechizos";
 
 import "./App.css";
 
