@@ -3,80 +3,80 @@
         "id": "harry-potter",
         "nombre": "Harry Potter",
         "casa": "Gryffindor",
-        "imagen": "/images/personajes/harry-potter.webp",
-        "imagenCara": "/images/personajes/harry-potter-cara.webp",
+        "imagen": "/images/personajes/harry-potter.png",
+        "imagenCara": "/images/personajes/harry-potter-cara.png",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
-                "imagen": "/images/emblemas/gryffindor.webp"
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Ejército de Dumbledore",
-                "imagen": "/images/emblemas/ejercito-dumbledore.webp"
+                "imagen": "/images/emblemas/ejercito-dumbledore.png"
             },
             {
                 "nombre": "Orden del Fénix",
-                "imagen": "/images/emblemas/orden-fenix.webp"
+                "imagen": "/images/emblemas/orden-fenix.png"
             }
         ],
-        "vidas": 5,
-        "experiencia": 300,
+        "vidas": 3,
+        "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
+            "ofensivo": "confringo",
             "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "aturdidor": "expelliarmus"
         }
     },
     {
         "id": "hermione-granger",
         "nombre": "Hermione Granger",
         "casa": "Gryffindor",
-        "imagen": "/images/personajes/hermione-granger.webp",
-        "imagenCara": "/images/personajes/hermione-granger-cara.webp",
+        "imagen": "/images/personajes/hermione-granger.png",
+        "imagenCara": "/images/personajes/hermione-granger-cara.png",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
-                "imagen": "/images/emblemas/gryffindor.webp"
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Ejército de Dumbledore",
-                "imagen": "/images/emblemas/ejercito-dumbledore.webp"
+                "imagen": "/images/emblemas/ejercito-dumbledore.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "confringo",
+            "defensivo": "salvio-hexia",
+            "aturdidor": "petrificus-totalus"
         }
     },
     {
         "id": "ron-weasley",
         "nombre": "Ron Weasley",
         "casa": "Gryffindor",
-        "imagen": "/images/personajes/ron-weasley.webp",
-        "imagenCara": "/images/personajes/ron-weasley-cara.webp",
+        "imagen": "/images/personajes/ron-weasley.png",
+        "imagenCara": "/images/personajes/ron-weasley-cara.png",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
-                "imagen": "/images/emblemas/gryffindor.webp"
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Ejército de Dumbledore",
-                "imagen": "/images/emblemas/ejercito-dumbledore.webp"
+                "imagen": "/images/emblemas/ejercito-dumbledore.png"
             }
         ],
         "vidas": 3,
@@ -91,104 +91,104 @@
         "id": "albus-dumbledore",
         "nombre": "Albus Dumbledore",
         "casa": "Gryffindor",
-        "imagen": "/images/personajes/albus-dumbledore.webp",
-        "imagenCara": "/images/personajes/albus-dumbledore-cara.webp",
+        "imagen": "/images/personajes/albus-dumbledore.png",
+        "imagenCara": "/images/personajes/albus-dumbledore-cara.png",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
-                "imagen": "/images/emblemas/gryffindor.webp"
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Orden del Fénix",
-                "imagen": "/images/emblemas/orden-fenix.webp"
+                "imagen": "/images/emblemas/orden-fenix.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "incendio",
+            "defensivo": "protego-maxima",
+            "aturdidor": "impedimenta"
         }
     },
     {
         "id": "severus-snape",
         "nombre": "Severus Snape",
         "casa": "Slytherin",
-        "imagen": "/images/personajes/severus-snape.webp",
-        "imagenCara": "/images/personajes/severus-snape-cara.webp",
+        "imagen": "/images/personajes/severus-snape.png",
+        "imagenCara": "/images/personajes/severus-snape-cara.png",
         "emblemas": [
             {
                 "nombre": "Slytherin",
-                "imagen": "/images/emblemas/slytherin.webp"
+                "imagen": "/images/emblemas/slytherin.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Orden del Fénix",
-                "imagen": "/images/emblemas/orden-fenix.webp"
+                "imagen": "/images/emblemas/orden-fenix.png"
             },
             {
                 "nombre": "Mortífagos",
-                "imagen": "/images/emblemas/mortifagos.webp"
+                "imagen": "/images/emblemas/mortifagos.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "sectumsempra",
+            "defensivo": "finite-incantatem",
+            "aturdidor": "expelliarmus"
         }
     },
     {
         "id": "lord-voldemort",
         "nombre": "Lord Voldemort",
         "casa": "Slytherin",
-        "imagen": "/images/personajes/lord-voldemort.webp",
-        "imagenCara": "/images/personajes/lord-voldemort-cara.webp",
+        "imagen": "/images/personajes/lord-voldemort.png",
+        "imagenCara": "/images/personajes/lord-voldemort-cara.png",
         "emblemas": [
             {
                 "nombre": "Slytherin",
-                "imagen": "/images/emblemas/slytherin.webp"
+                "imagen": "/images/emblemas/slytherin.png"
             },
             {
                 "nombre": "Mortífagos",
-                "imagen": "/images/emblemas/mortifagos.webp"
+                "imagen": "/images/emblemas/mortifagos.png"
             }
         ],
-        "vidas": 3,
-        "experiencia": 100,
+        "vidas": 7,
+        "experiencia": 500,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "avada-kedavra",
+            "defensivo": "protego-maxima",
+            "aturdidor": "imperio"
         }
     },
     {
         "id": "draco-malfoy",
         "nombre": "Draco Malfoy",
         "casa": "Slytherin",
-        "imagen": "/images/personajes/draco-malfoy.webp",
-        "imagenCara": "/images/personajes/draco-malfoy-cara.webp",
+        "imagen": "/images/personajes/draco-malfoy.png",
+        "imagenCara": "/images/personajes/draco-malfoy-cara.png",
         "emblemas": [
             {
                 "nombre": "Slytherin",
-                "imagen": "/images/emblemas/slytherin.webp"
+                "imagen": "/images/emblemas/slytherin.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
                 "nombre": "Mortífagos",
-                "imagen": "/images/emblemas/mortifagos.webp"
+                "imagen": "/images/emblemas/mortifagos.png"
             }
         ],
         "vidas": 3,
@@ -196,85 +196,81 @@
         "hechizos": {
             "ofensivo": "expulso",
             "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "aturdidor": "petrificus-totalus"
         }
     },
     {
-        "id": "luna-lovegood",
-        "nombre": "Luna Lovegood",
-        "casa": "Ravenclaw",
-        "imagen": "/images/personajes/luna-lovegood.webp",
-        "imagenCara": "/images/personajes/luna-lovegood-cara.webp",
+        "id": "minerva-mcgonagall",
+        "nombre": "Minerva McGonagall",
+        "casa": "Gryffindor",
+        "imagen": "/images/personajes/minerva-mcgonagall.png",
+        "imagenCara": "/images/personajes/minerva-mcgonagall-cara.png",
         "emblemas": [
             {
-                "nombre": "Ravenclaw",
-                "imagen": "/images/emblemas/ravenclaw.webp"
+                "nombre": "Gryffindor",
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             },
             {
-                "nombre": "Ejército de Dumbledore",
-                "imagen": "/images/emblemas/ejercito-dumbledore.webp"
+                "nombre": "Orden del Fénix",
+                "imagen": "/images/emblemas/orden-fenix.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "reducto",
+            "defensivo": "protego-maxima",
+            "aturdidor": "impedimenta"
         }
     },
     {
         "id": "cedric-diggory",
         "nombre": "Cedric Diggory",
         "casa": "Hufflepuff",
-        "imagen": "/images/personajes/cedric-diggory.webp",
-        "imagenCara": "/images/personajes/cedric-diggory-cara.webp",
+        "imagen": "/images/personajes/cedric-diggory.png",
+        "imagenCara": "/images/personajes/cedric-diggory-cara.png",
         "emblemas": [
             {
                 "nombre": "Hufflepuff",
-                "imagen": "/images/emblemas/hufflepuff.webp"
+                "imagen": "/images/emblemas/hufflepuff.png"
             },
             {
                 "nombre": "Hogwarts",
-                "imagen": "/images/emblemas/hogwarts.webp"
+                "imagen": "/images/emblemas/hogwarts.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
-            "defensivo": "protego",
-            "aturdidor": "desmaius"
+            "ofensivo": "reducto",
+            "defensivo": "protego-totalum",
+            "aturdidor": "expelliarmus"
         }
     },
     {
         "id": "sirius-black",
         "nombre": "Sirius Black",
         "casa": "Gryffindor",
-        "imagen": "/images/personajes/sirius-black.webp",
-        "imagenCara": "/images/personajes/sirius-black-cara.webp",
+        "imagen": "/images/personajes/sirius-black.png",
+        "imagenCara": "/images/personajes/sirius-black-cara.png",
         "emblemas": [
             {
                 "nombre": "Gryffindor",
-                "imagen": "/images/emblemas/gryffindor.webp"
+                "imagen": "/images/emblemas/gryffindor.png"
             },
             {
                 "nombre": "Orden del Fénix",
-                "imagen": "/images/emblemas/orden-fenix.webp"
-            },
-            {
-                "nombre": "Merodeadores",
-                "imagen": "/images/emblemas/merodeadores.webp"
+                "imagen": "/images/emblemas/orden-fenix.png"
             }
         ],
         "vidas": 3,
         "experiencia": 100,
         "hechizos": {
-            "ofensivo": "expulso",
+            "ofensivo": "confringo",
             "defensivo": "protego",
             "aturdidor": "desmaius"
         }

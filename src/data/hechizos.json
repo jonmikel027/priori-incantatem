@@ -4,7 +4,7 @@
         "nombre": "Expulso",
         "tipo": "ofensivo",
         "descripcion": "Provoca una explosión.",
-        "imagen": "/images/hechizos/expulso.webp",
+        "imagen": "/images/hechizos/expulso.png",
         "gif": "/images/hechizos/expulso.gif",
         "color": "#EF4444",
         "danio": 1
@@ -14,7 +14,7 @@
         "nombre": "Confringo",
         "tipo": "ofensivo",
         "descripcion": "Hace explotar el objetivo alcanzado.",
-        "imagen": "/images/hechizos/confringo.webp",
+        "imagen": "/images/hechizos/confringo.png",
         "gif": "/images/hechizos/confringo.gif",
         "color": "#EF4444",
         "danio": 1
@@ -24,7 +24,7 @@
         "nombre": "Reducto",
         "tipo": "ofensivo",
         "descripcion": "Destroza objetos sólidos.",
-        "imagen": "/images/hechizos/reducto.webp",
+        "imagen": "/images/hechizos/reducto.png",
         "gif": "/images/hechizos/reducto.gif",
         "color": "#EF4444",
         "danio": 1
@@ -34,7 +34,7 @@
         "nombre": "Incendio",
         "tipo": "ofensivo",
         "descripcion": "Genera fuego con la varita.",
-        "imagen": "/images/hechizos/incendio.webp",
+        "imagen": "/images/hechizos/incendio.png",
         "gif": "/images/hechizos/incendio.gif",
         "color": "#EF4444",
         "danio": 1
@@ -44,7 +44,7 @@
         "nombre": "Sectumsempra",
         "tipo": "ofensivo",
         "descripcion": "Causa heridas profundas como cortes de espada.",
-        "imagen": "/images/hechizos/sectumsempra.webp",
+        "imagen": "/images/hechizos/sectumsempra.png",
         "gif": "/images/hechizos/sectumsempra.gif",
         "color": "#EF4444",
         "danio": 1
@@ -54,7 +54,7 @@
         "nombre": "Protego",
         "tipo": "defensivo",
         "descripcion": "Crea un escudo que bloquea o desvía ciertos hechizos.",
-        "imagen": "/images/hechizos/protego.webp",
+        "imagen": "/images/hechizos/protego.png",
         "gif": "/images/hechizos/protego.gif",
         "color": "#3B82F6",
         "danio": 1
@@ -64,7 +64,7 @@
         "nombre": "Protego Totalum",
         "tipo": "defensivo",
         "descripcion": "Extiende una protección mágica sobre una zona.",
-        "imagen": "/images/hechizos/protego-totalum.webp",
+        "imagen": "/images/hechizos/protego-totalum.png",
         "gif": "/images/hechizos/protego-totalum.gif",
         "color": "#3B82F6",
         "danio": 1
@@ -74,7 +74,7 @@
         "nombre": "Protego Maxima",
         "tipo": "defensivo",
         "descripcion": "Contribuye a crear una poderosa barrera protectora.",
-        "imagen": "/images/hechizos/protego-maxima.webp",
+        "imagen": "/images/hechizos/protego-maxima.png",
         "gif": "/images/hechizos/protego-maxima.gif",
         "color": "#3B82F6",
         "danio": 1
@@ -84,7 +84,7 @@
         "nombre": "Finite Incantatem",
         "tipo": "defensivo",
         "descripcion": "Finaliza los efectos de determinados hechizos.",
-        "imagen": "/images/hechizos/finite-incantatem.webp",
+        "imagen": "/images/hechizos/finite-incantatem.png",
         "gif": "/images/hechizos/finite-incantatem.gif",
         "color": "#3B82F6",
         "danio": 1
@@ -94,7 +94,7 @@
         "nombre": "Salvio Hexia",
         "tipo": "defensivo",
         "descripcion": "Forma parte de los encantamientos protectores de una zona.",
-        "imagen": "/images/hechizos/salvio-hexia.webp",
+        "imagen": "/images/hechizos/salvio-hexia.png",
         "gif": "/images/hechizos/salvio-hexia.gif",
         "color": "#3B82F6",
         "danio": 1
@@ -104,7 +104,7 @@
         "nombre": "Desmaius",
         "tipo": "aturdidor",
         "descripcion": "Aturde al objetivo y puede dejarlo inconsciente.",
-        "imagen": "/images/hechizos/desmaius.webp",
+        "imagen": "/images/hechizos/desmaius.png",
         "gif": "/images/hechizos/desmaius.gif",
         "color": "#F59E0B",
         "danio": 1
@@ -114,7 +114,7 @@
         "nombre": "Expelliarmus",
         "tipo": "aturdidor",
         "descripcion": "Desarma al oponente, arrebatándole la varita.",
-        "imagen": "/images/hechizos/expelliarmus.webp",
+        "imagen": "/images/hechizos/expelliarmus.png",
         "gif": "/images/hechizos/expelliarmus.gif",
         "color": "#F59E0B",
         "danio": 1
@@ -124,7 +124,7 @@
         "nombre": "Petrificus Totalus",
         "tipo": "aturdidor",
         "descripcion": "Inmoviliza el cuerpo del objetivo.",
-        "imagen": "/images/hechizos/petrificus-totalus.webp",
+        "imagen": "/images/hechizos/petrificus-totalus.png",
         "gif": "/images/hechizos/petrificus-totalus.gif",
         "color": "#F59E0B",
         "danio": 1
@@ -134,7 +134,7 @@
         "nombre": "Impedimenta",
         "tipo": "aturdidor",
         "descripcion": "Frena o detiene temporalmente al atacante.",
-        "imagen": "/images/hechizos/impedimenta.webp",
+        "imagen": "/images/hechizos/impedimenta.png",
         "gif": "/images/hechizos/impedimenta.gif",
         "color": "#F59E0B",
         "danio": 1
@@ -144,7 +144,7 @@
         "nombre": "Confundo",
         "tipo": "aturdidor",
         "descripcion": "Confunde y desorienta al objetivo.",
-        "imagen": "/images/hechizos/confundo.webp",
+        "imagen": "/images/hechizos/confundo.png",
         "gif": "/images/hechizos/confundo.gif",
         "color": "#F59E0B",
         "danio": 1
@@ -154,10 +154,10 @@
         "nombre": "Avada Kedavra",
         "tipo": "ofensivo",
         "descripcion": "Maldición asesina que provoca la muerte instantánea.",
-        "imagen": "/images/hechizos/avada-kedavra.webp",
+        "imagen": "/images/hechizos/avada-kedavra.png",
         "gif": "/images/hechizos/avada-kedavra.gif",
         "color": "#EF4444",
-        "danio": 1,
+        "danio": 7,
         "especial": true,
         "exclusivoDe": "lord-voldemort"
     },
@@ -166,7 +166,7 @@
         "nombre": "Crucio",
         "tipo": "ofensivo",
         "descripcion": "Maldición que causa un dolor extremo a la víctima.",
-        "imagen": "/images/hechizos/crucio.webp",
+        "imagen": "/images/hechizos/crucio.png",
         "gif": "/images/hechizos/crucio.gif",
         "color": "#EF4444",
         "danio": 1,
@@ -178,7 +178,7 @@
         "nombre": "Imperio",
         "tipo": "aturdidor",
         "descripcion": "Somete la voluntad de la víctima al control del lanzador.",
-        "imagen": "/images/hechizos/imperio.webp",
+        "imagen": "/images/hechizos/imperio.png",
         "gif": "/images/hechizos/imperio.gif",
         "color": "#F59E0B",
         "danio": 1,

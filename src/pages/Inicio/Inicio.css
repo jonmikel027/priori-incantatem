@@ -1,55 +1,71 @@
-/* Variables de la página */
+/* Página y fondo */
 
 .inicio {
   --inicio-fondo: #0b111c;
-  --inicio-texto: #eee6d6;
-  --inicio-texto-secundario: #b6bfce;
-  --inicio-dorado: #d7b775;
-  --inicio-dorado-claro: #e8ca8e;
-  --inicio-borde: #d7b77566;
-}
+  --inicio-texto: #ffffff;
+  --inicio-texto-secundario: #f1e7d3;
+  --inicio-dorado: #e6c477;
+  --inicio-dorado-claro: #f5d992;
+  --inicio-titulo: #ffe2a0;
+  --inicio-borde: #b99a58;
 
-/* Estructura */
-
-.inicio {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   min-height: 100svh;
+  min-height: 100dvh;
   padding: 3rem 1.5rem;
-  background:
-    radial-gradient(ellipse at top, #263752 0%, transparent 65%),
-    var(--inicio-fondo);
+
+  background-color: var(--inicio-fondo);
+  background-image:
+    linear-gradient(rgba(5, 12, 24, 0.45),
+      rgba(5, 12, 24, 0.55)),
+    url("/images/fondo-inicio.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color: var(--inicio-texto);
   text-align: center;
 }
 
-/* Título y textos */
+/* Título y bienvenida */
 
 .inicio h1 {
+  max-width: 100%;
   margin: 0 0 1rem;
-  color: var(--inicio-dorado);
+  color: var(--inicio-titulo);
   font-family: Georgia, serif;
-  font-size: clamp(3rem, 9vw, 7rem);
+  font-size: clamp(2.5rem, 9vw, 7rem);
   font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  text-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(0, 0, 0, 0.6);
 }
 
-.inicio p {
+.inicio>p {
   max-width: 38rem;
+  margin: 0;
   line-height: 1.6;
+  text-shadow: 0 2px 6px #000000;
 }
 
 /* Experiencia */
 
-.inicio__experiencia {
+.inicio>.inicio__experiencia {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  margin: 1.5rem 0 0;
-  padding: 1rem 2rem;
-  border-top: 1px solid var(--inicio-borde);
-  border-bottom: 1px solid var(--inicio-borde);
+  margin-top: 1.5rem;
+  padding: 1rem 1.75rem;
+
+  background-color: rgba(5, 12, 24, 0.85);
+  border: 1px solid var(--inicio-borde);
+  border-radius: 12px;
 }
 
 .inicio__experiencia span {
@@ -60,56 +76,88 @@
 }
 
 .inicio__experiencia strong {
-  color: var(--inicio-dorado);
+  color: var(--inicio-titulo);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
 }
 
-/* Distribución de acciones */
+/* Acciones */
 
 .inicio__acciones {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+  width: 100%;
   margin-top: 2rem;
 }
 
 /* Botones */
 
 .inicio__boton {
+  box-sizing: border-box;
+  min-height: 48px;
   padding: 1rem 1.5rem;
+
   border: 1px solid var(--inicio-dorado);
-  border-radius: 4px;
-  background: transparent;
+  border-radius: 6px;
+  background-color: #142237;
   color: var(--inicio-texto);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+
   font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.inicio__boton:hover {
-  background: #35425a;
-  transform: translateY(-2px);
+.inicio__boton--principal {
+  border-color: var(--inicio-dorado);
+  background-color: var(--inicio-dorado);
+  color: #17120a;
 }
 
 .inicio__boton:focus-visible {
-  outline: 2px solid var(--inicio-texto);
-  outline-offset: 2px;
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
 }
 
-/* Botón principal */
+/* Interacción con ratón */
 
-.inicio__boton--principal {
-  background: var(--inicio-dorado);
-  color: var(--inicio-fondo);
+@media (hover: hover) {
+  .inicio__boton:hover {
+    background-color: #243a56;
+    transform: translateY(-2px);
+  }
+
+  .inicio__boton--principal:hover {
+    background-color: var(--inicio-dorado-claro);
+  }
 }
 
-.inicio__boton--principal:hover {
-  background: var(--inicio-dorado-claro);
+/* Pantallas pequeñas */
+
+@media (max-width: 480px) {
+  .inicio {
+    padding: 2rem 1rem;
+  }
+
+  .inicio__acciones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .inicio__boton {
+    width: 100%;
+    max-width: 20rem;
+  }
 }
 
-/* Preferencia de movimiento reducido */
+/* Movimiento reducido */
 
 @media (prefers-reduced-motion: reduce) {
   .inicio__boton {
