@@ -3,18 +3,21 @@
         "id": "expulso",
         "nombre": "Expulso",
         "tipo": "ofensivo",
-        "descripcion": "Provoca una explosión."
+        "descripcion": "Provoca una explosión.",
+        "danio": 1
     },
     {
         "id": "protego",
         "nombre": "Protego",
         "tipo": "defensivo",
-        "descripcion": "Crea un escudo mágico."
+        "descripcion": "Crea un escudo mágico.",
+        "danio": 1
     },
     {
         "id": "desmaius",
         "nombre": "Desmaius",
         "tipo": "aturdidor",
-        "descripcion": "Aturde al objetivo."
+        "descripcion": "Aturde al objetivo.",
+        "danio": 1
     }
 ]

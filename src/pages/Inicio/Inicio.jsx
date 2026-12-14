@@ -1,9 +1,11 @@
+import "./Inicio.css";
+
 function Inicio({ cambiarPantalla, experiencia }) {
     return (
         <main className="inicio">
             <h1>Expelliarmus</h1>
             <p>Bienvenidos a la arena de duelos mágicos.</p>
-            
+
             <p className="inicio__experiencia">
                 <span>Experiencia acumulada</span>
                 <strong>{experiencia} PX</strong>
