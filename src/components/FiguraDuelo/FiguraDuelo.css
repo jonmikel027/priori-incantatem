@@ -1,8 +1,39 @@
+/* Variables */
+
+.figura-duelo {
+    --figura-casa: #566477;
+    --figura-detalle: #bdc5d0;
+}
+
+/* Colores de la bufanda */
+
+.figura-duelo[data-casa="Gryffindor"] {
+    --figura-casa: #8b4147;
+    --figura-detalle: #d3b16c;
+}
+
+.figura-duelo[data-casa="Slytherin"] {
+    --figura-casa: #35644f;
+    --figura-detalle: #bdc5c6;
+}
+
+.figura-duelo[data-casa="Ravenclaw"] {
+    --figura-casa: #355779;
+    --figura-detalle: #b79b70;
+}
+
+.figura-duelo[data-casa="Hufflepuff"] {
+    --figura-casa: #b4933f;
+    --figura-detalle: #282b32;
+}
+
+/* Figura completa */
+
 .figura-duelo {
     position: relative;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 10px 8px #0006);
+    filter: drop-shadow(0 8px 6px #0005);
 }
 
 .figura-duelo__cuerpo {
@@ -11,28 +42,48 @@
     height: 100%;
 }
 
-.figura-duelo__cara {
-    position: absolute;
-    top: 11%;
-    left: 32%;
-    width: 35%;
-    height: 28%;
-    border: 2px solid #c8ad76;
-    border-radius: 45% 45% 40% 40%;
-    background: #273448;
-    object-fit: cover;
-    object-position: center 20%;
-    transform: rotate(-4deg);
+/* Detalles del vestuario */
+
+.figura-duelo__tejido {
+    fill: var(--figura-casa);
 }
 
-/* Invertimos todo el personaje para que mire al contrario. */
+.figura-duelo__franjas {
+    fill: none;
+    stroke: var(--figura-detalle);
+    stroke-width: 4px;
+}
+
+.figura-duelo__flecos {
+    fill: none;
+    stroke: var(--figura-casa);
+    stroke-width: 2px;
+}
+
+/* Cara del personaje */
+
+.figura-duelo__cara {
+    position: absolute;
+    top: 8%;
+    left: 31%;
+    width: 37%;
+    height: 30%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    object-fit: contain;
+    transform: rotate(-3deg);
+    filter: drop-shadow(0 2px 2px #0005);
+}
+
+/* Orientación del rival */
 
 .figura-duelo--rival {
     transform: scaleX(-1);
 }
 
-/* Corregimos la foto para que no se vea invertida. */
+/* Mantener el retrato del rival sin invertir. */
 
 .figura-duelo--rival .figura-duelo__cara {
-    transform: scaleX(-1) rotate(-4deg);
+    transform: scaleX(-1) rotate(-3deg);
 }

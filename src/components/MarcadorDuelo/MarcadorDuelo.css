@@ -1,0 +1,118 @@
+/* Variables */
+
+.duelo__marcador {
+    --marcador-texto: #f0e2c7;
+    --marcador-etiqueta: #b8c3d2;
+    --marcador-dorado: #c8ad76;
+    --marcador-corazon: #743b45;
+    --marcador-borde-corazon: #e0bb7d;
+}
+
+/* Nombre del participante */
+
+.duelo__marcador {
+    width: 240px;
+    max-width: 40%;
+    text-shadow: 0 2px 6px #0009;
+}
+
+.duelo__marcador--rival {
+    text-align: right;
+}
+
+.duelo__marcador .duelo__etiqueta {
+    color: var(--marcador-etiqueta);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.duelo__marcador h2 {
+    margin: 4px 0 10px;
+    color: var(--marcador-texto);
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+/* Distribución de las vidas */
+
+.duelo__salud {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.duelo__marcador--rival .duelo__salud {
+    flex-direction: row-reverse;
+}
+
+/* Corazón y número */
+
+.duelo__corazon {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+}
+
+.duelo__corazon svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: var(--marcador-corazon);
+    stroke: var(--marcador-borde-corazon);
+    stroke-width: 2px;
+}
+
+.duelo__corazon strong {
+    z-index: 1;
+    margin-top: -4px;
+    color: #ffedc9;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+}
+
+/* Barra de vidas */
+
+.duelo__barra-vidas {
+    flex: 1;
+    width: 0;
+    height: 7px;
+    overflow: hidden;
+    appearance: none;
+    border: 1px solid #d6bd8135;
+    background: #10172295;
+    color: var(--marcador-dorado);
+}
+
+/* Chrome, Edge y Safari */
+
+.duelo__barra-vidas::-webkit-progress-bar {
+    background: #10172295;
+}
+
+.duelo__barra-vidas::-webkit-progress-value {
+    background: var(--marcador-dorado);
+}
+
+/* Firefox */
+
+.duelo__barra-vidas::-moz-progress-bar {
+    background: var(--marcador-dorado);
+}
+
+/* Adaptación a móvil */
+
+@media (max-width: 700px) {
+    .duelo__marcador {
+        max-width: 44%;
+    }
+
+    .duelo__marcador h2 {
+        min-height: 44px;
+        font-size: 1.1rem;
+    }
+}

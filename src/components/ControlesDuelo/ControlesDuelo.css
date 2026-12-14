@@ -1,0 +1,148 @@
+/* Variables */
+
+.duelo__controles {
+    --controles-texto: #eee4d0;
+    --controles-dorado: #c8ad76;
+    --controles-medallon: 150px;
+    --controles-elevacion: 45px;
+}
+
+/* Panel */
+
+.duelo__controles {
+    padding: 70px 25px 25px;
+    border-top: 1px solid #c8ad7650;
+    background: linear-gradient(120deg, #1c2635, #101722);
+}
+
+/* Distribución en arco */
+
+.duelo__hechizos {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    max-width: none;
+}
+
+.duelo__hechizos .duelo__hechizo {
+    display: flex;
+    flex: 0 0 var(--controles-medallon);
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: var(--controles-medallon);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--controles-texto);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+
+.duelo__hechizos .duelo__hechizo:nth-child(2) {
+    transform: translateY(calc(-1 * var(--controles-elevacion)));
+}
+
+/* Medallón circular */
+
+.duelo__hechizo>img {
+    display: block;
+    flex-shrink: 0;
+    width: var(--controles-medallon);
+    height: var(--controles-medallon);
+    padding: 20px;
+    border: 3px solid #9c855b;
+    border-radius: 50%;
+    background: radial-gradient(circle, #263242, #101720);
+    object-fit: contain;
+    box-shadow:
+        inset 0 0 0 2px var(--color-hechizo),
+        0 5px 12px #0007;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Nombre */
+
+.duelo__hechizo>span {
+    display: block;
+    width: 100%;
+    color: var(--controles-texto);
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+/* Interacción */
+
+.duelo__hechizos .duelo__hechizo:hover:not(:disabled) {
+    background: transparent;
+}
+
+.duelo__hechizo:hover:not(:disabled)>img {
+    transform: scale(1.05);
+    box-shadow:
+        inset 0 0 0 2px var(--color-hechizo),
+        0 0 20px var(--color-hechizo);
+}
+
+.duelo__hechizos .duelo__hechizo:focus-visible {
+    outline: 2px solid var(--controles-dorado);
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
+.duelo__hechizo:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Móvil */
+
+@media (max-width: 700px) {
+    .duelo__controles {
+        --controles-medallon: 84px;
+        --controles-elevacion: 25px;
+
+        padding: 45px 12px 20px;
+    }
+
+    .duelo__hechizos {
+        gap: 12px;
+    }
+
+    .duelo__hechizo>img {
+        padding: 14px;
+    }
+
+    .duelo__hechizo>span {
+        font-size: 0.8rem;
+    }
+}
+
+/* Pantallas muy estrechas */
+
+@media (max-width: 360px) {
+    .duelo__controles {
+        --controles-medallon: 70px;
+    }
+
+    .duelo__hechizos {
+        gap: 8px;
+    }
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .duelo__hechizo>img {
+        transition: none;
+    }
+
+    .duelo__hechizo:hover:not(:disabled)>img {
+        transform: none;
+    }
+}

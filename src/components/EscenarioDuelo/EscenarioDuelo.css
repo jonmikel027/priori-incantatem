@@ -1,0 +1,468 @@
+/* Variables del escenario */
+
+.duelo__escenario {
+    --escenario-cielo: #2b3c53;
+    --escenario-horizonte: #72839c;
+    --escenario-dorado: #c8ad76;
+
+    --magia-lanzamiento: 800ms;
+    --magia-choque: 300ms;
+    --magia-impacto: 600ms;
+}
+
+/* Estructura */
+
+.duelo__escenario {
+    position: relative;
+    height: 510px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(var(--escenario-cielo),
+            var(--escenario-horizonte) 80%);
+}
+
+/* Ambientes meteorológicos */
+
+.duelo__escenario--despejado {
+    --escenario-cielo: #567f9f;
+    --escenario-horizonte: #bdd2d2;
+}
+
+.duelo__escenario--mal-tiempo {
+    --escenario-cielo: #101d31;
+    --escenario-horizonte: #405169;
+}
+
+/* Luna y sol */
+
+.duelo__luna {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #dfdcb9;
+    box-shadow: 0 0 70px #dce8f130;
+    opacity: 0.45;
+    transform: translateX(-50%);
+}
+
+.duelo__escenario--despejado .duelo__luna {
+    background: #ffdf95;
+    opacity: 0.8;
+}
+
+.duelo__escenario--mal-tiempo .duelo__luna {
+    opacity: 0.15;
+}
+
+/* Suelo */
+
+.duelo__suelo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 115px;
+    border-top: 1px solid #b9a37535;
+    background:
+        repeating-linear-gradient(0deg,
+            transparent 0 27px,
+            #9ca5ac10 28px 29px),
+        linear-gradient(#29333f, #101822);
+}
+
+/* Información meteorológica */
+
+.duelo__clima {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    left: 50%;
+    margin: 0;
+    color: #d4dbe3;
+    font-size: 0.65rem;
+    text-align: center;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+}
+
+.duelo__clima span {
+    display: block;
+    margin-top: 4px;
+    color: #b9c3cf;
+    font-size: 0.55rem;
+    text-transform: none;
+}
+
+/* Estandartes */
+
+.duelo__estandarte {
+    position: absolute;
+    top: 0;
+    width: 70px;
+    height: 235px;
+    padding: 120px 12px 0;
+    border-right: 1px solid #b79b63;
+    border-left: 1px solid #b79b63;
+    background: #566477;
+    clip-path: polygon(0 0,
+            100% 0,
+            100% 85%,
+            50% 100%,
+            0 85%);
+}
+
+.duelo__estandarte--jugador {
+    left: 17%;
+}
+
+.duelo__estandarte--rival {
+    right: 17%;
+}
+
+.duelo__estandarte[data-casa="Gryffindor"] {
+    background: #773c42;
+}
+
+.duelo__estandarte[data-casa="Slytherin"] {
+    background: #285b49;
+}
+
+.duelo__estandarte[data-casa="Ravenclaw"] {
+    background: #34547b;
+}
+
+.duelo__estandarte[data-casa="Hufflepuff"] {
+    background: #92752f;
+}
+
+.duelo__estandarte img {
+    display: block;
+    width: 100%;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Posición de los marcadores */
+
+.duelo__marcadores {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    right: 26px;
+    left: 26px;
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* Posición de las figuras */
+
+.duelo__personaje {
+    position: absolute;
+    z-index: 2;
+    bottom: 65px;
+    width: 200px;
+    height: 280px;
+}
+
+.duelo__personaje--jugador {
+    left: 15%;
+}
+
+.duelo__personaje--rival {
+    right: 15%;
+}
+
+/* Bocadillos */
+
+.duelo__bocadillo {
+    position: absolute;
+    z-index: 5;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    padding: 9px 16px;
+    border: 1px solid #c8ad7680;
+    border-radius: 6px;
+    background: #121b29f0;
+    color: #f3e7d0;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.duelo__bocadillo::after {
+    position: absolute;
+    bottom: -6px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid #c8ad7680;
+    border-bottom: 1px solid #c8ad7680;
+    background: #121b29;
+    content: "";
+    transform: rotate(45deg);
+}
+
+/* Capa de magia */
+
+.duelo__magia {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Proyectiles */
+
+.duelo__proyectil {
+    position: absolute;
+    top: 54%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-magia);
+    box-shadow:
+        0 0 10px 4px currentColor,
+        0 0 30px 8px currentColor;
+    transform: translate(-50%, -50%);
+}
+
+.duelo__proyectil--jugador {
+    left: 30%;
+}
+
+.duelo__proyectil--rival {
+    left: 70%;
+}
+
+/* Estelas */
+
+.duelo__proyectil::before {
+    position: absolute;
+    top: 6px;
+    width: 65px;
+    height: 8px;
+    border-radius: 50%;
+    content: "";
+    filter: blur(2px);
+}
+
+.duelo__proyectil--jugador::before {
+    right: 10px;
+    background: linear-gradient(to right,
+            transparent,
+            currentColor);
+}
+
+.duelo__proyectil--rival::before {
+    left: 10px;
+    background: linear-gradient(to left,
+            transparent,
+            currentColor);
+}
+
+/* Lanzamiento hacia el centro */
+
+.duelo__magia--lanzamiento .duelo__proyectil--jugador {
+    animation:
+        lanzamiento-jugador var(--magia-lanzamiento) ease-in forwards;
+}
+
+.duelo__magia--lanzamiento .duelo__proyectil--rival {
+    animation:
+        lanzamiento-rival var(--magia-lanzamiento) ease-in forwards;
+}
+
+/* Posición al chocar */
+
+.duelo__magia--choque .duelo__proyectil,
+.duelo__magia--impacto .duelo__proyectil {
+    left: 50%;
+}
+
+/* Destello del choque */
+
+.duelo__choque {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #fff2cf;
+    box-shadow: 0 0 35px 15px #f4d69f;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.duelo__magia--choque .duelo__choque {
+    animation:
+        destello-choque var(--magia-choque) ease-out forwards;
+}
+
+/* Desaparición del perdedor o de ambos en empate */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--rival,
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--jugador,
+.duelo__magia--impacto[data-ganador="empate"] .duelo__proyectil {
+    opacity: 0;
+}
+
+/* Continuación del hechizo ganador */
+
+.duelo__magia--impacto[data-ganador="jugador"] .duelo__proyectil--jugador {
+    animation:
+        impacto-jugador var(--magia-impacto) ease-out forwards;
+}
+
+.duelo__magia--impacto[data-ganador="rival"] .duelo__proyectil--rival {
+    animation:
+        impacto-rival var(--magia-impacto) ease-out forwards;
+}
+
+/* Recorridos */
+
+@keyframes lanzamiento-jugador {
+    from {
+        left: 30%;
+    }
+
+    to {
+        left: 50%;
+    }
+}
+
+@keyframes lanzamiento-rival {
+    from {
+        left: 70%;
+    }
+
+    to {
+        left: 50%;
+    }
+}
+
+@keyframes impacto-jugador {
+    from {
+        left: 50%;
+        opacity: 1;
+    }
+
+    to {
+        left: 75%;
+        opacity: 0;
+    }
+}
+
+@keyframes impacto-rival {
+    from {
+        left: 50%;
+        opacity: 1;
+    }
+
+    to {
+        left: 25%;
+        opacity: 0;
+    }
+}
+
+@keyframes destello-choque {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3);
+    }
+}
+
+/* Adaptación a móvil */
+
+@media (max-width: 700px) {
+    .duelo__escenario {
+        height: 460px;
+    }
+
+    .duelo__marcadores {
+        top: 18px;
+        right: 14px;
+        left: 14px;
+        gap: 1rem;
+    }
+
+    .duelo__clima {
+        top: 135px;
+    }
+
+    .duelo__estandarte {
+        width: 48px;
+        height: 195px;
+        padding: 120px 7px 0;
+    }
+
+    .duelo__estandarte--jugador {
+        left: 12%;
+    }
+
+    .duelo__estandarte--rival {
+        right: 12%;
+    }
+
+    .duelo__estandarte img {
+        height: 40px;
+    }
+
+    .duelo__personaje {
+        width: 125px;
+        height: 220px;
+    }
+
+    .duelo__personaje--jugador {
+        left: 3%;
+    }
+
+    .duelo__personaje--rival {
+        right: 3%;
+    }
+
+    .duelo__bocadillo {
+        padding: 7px 10px;
+        font-size: 0.9rem;
+    }
+
+    .duelo__proyectil {
+        width: 14px;
+        height: 14px;
+        box-shadow:
+            0 0 8px 3px currentColor,
+            0 0 20px 5px currentColor;
+    }
+
+    .duelo__proyectil::before {
+        top: 4px;
+        width: 35px;
+        height: 6px;
+    }
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .duelo__magia .duelo__proyectil {
+        animation: none;
+        left: 50%;
+        box-shadow: 0 0 5px 2px currentColor;
+    }
+
+    .duelo__magia .duelo__proyectil::before,
+    .duelo__magia .duelo__choque {
+        display: none;
+    }
+}

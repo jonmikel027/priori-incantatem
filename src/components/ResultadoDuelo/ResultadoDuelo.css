@@ -1,0 +1,144 @@
+/* Notificación de ronda */
+
+.duelo__notificacion {
+    position: absolute;
+    z-index: 5;
+    bottom: 16px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 10px 20px;
+    border: 1px solid #c8ad7660;
+    border-radius: 4px;
+    background: #101824ef;
+    color: #efdfc0;
+    box-shadow: 0 4px 15px #0004;
+    font-size: 0.8rem;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+/* Variables del resultado final */
+
+.duelo__final {
+    --resultado-dorado: #c8ad76;
+    --resultado-texto: #f0e2c7;
+    --resultado-secundario: #b8c3d2;
+    --resultado-fondo: #101824;
+}
+
+/* Capa sobre el escenario */
+
+.duelo__final {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 25px;
+    background: #08111bd9;
+    backdrop-filter: blur(5px);
+}
+
+/* Panel */
+
+.duelo__resultado {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border: 1px solid #c8ad7660;
+    background: linear-gradient(#223147, var(--resultado-fondo));
+    box-shadow: 0 15px 40px #0006;
+    text-align: center;
+}
+
+/* Textos del resultado */
+
+.duelo__resultado .duelo__etiqueta {
+    color: var(--resultado-secundario);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.duelo__resultado h2 {
+    margin: 15px 0;
+    color: var(--resultado-texto);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.duelo__resultado p {
+    margin: 0 0 25px;
+    color: var(--resultado-dorado);
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+}
+
+/* Distribución de acciones */
+
+.duelo__acciones-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Botones secundarios */
+
+.duelo__acciones-resultado button {
+    width: 100%;
+    padding: 11px 20px;
+    border: 1px solid #c8ad7660;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--resultado-texto);
+    font: inherit;
+    cursor: pointer;
+}
+
+.duelo__acciones-resultado button:hover {
+    border-color: var(--resultado-dorado);
+    background: #c8ad7615;
+}
+
+.duelo__acciones-resultado button:focus-visible {
+    outline: 2px solid var(--resultado-texto);
+    outline-offset: 4px;
+}
+
+/* Revancha como acción principal */
+
+.duelo__acciones-resultado button:first-child {
+    border-color: var(--resultado-dorado);
+    background: var(--resultado-dorado);
+    color: var(--resultado-fondo);
+}
+
+.duelo__acciones-resultado button:first-child:hover {
+    background: #e8ca8e;
+}
+
+/* Adaptación a móvil */
+
+@media (max-width: 700px) {
+    .duelo__notificacion {
+        max-width: calc(100% - 20px);
+        padding: 9px 12px;
+        font-size: 0.7rem;
+    }
+
+    .duelo__final {
+        padding: 15px;
+    }
+
+    .duelo__resultado {
+        padding: 24px 18px;
+    }
+
+    .duelo__resultado h2 {
+        font-size: 1.6rem;
+    }
+}

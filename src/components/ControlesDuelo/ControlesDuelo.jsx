@@ -1,19 +1,13 @@
 import "./ControlesDuelo.css";
 
 /*
-Muestra los hechizos disponibles y permite elegir uno.
-
-1. Recorrer los hechizos asignados al personaje.
-2. Enviar el tipo elegido a la función jugarRonda.
-3. Bloquear los botones mientras se anima o termina el duelo.
+Muestra los tres hechizos como botones con imagen y nombre.
+La lógica de la ronda permanece en useDuelo.
 */
 
 function ControlesDuelo({ hechizos, jugarRonda, bloqueado }) {
     return (
         <div className="duelo__controles">
-            <h2>Tus hechizos</h2>
-
-            {/* 1. Mostrar los hechizos disponibles. */}
             <div className="duelo__hechizos">
                 {hechizos.map((hechizo) => (
                     <button
@@ -23,16 +17,11 @@ function ControlesDuelo({ hechizos, jugarRonda, bloqueado }) {
                         style={{ "--color-hechizo": hechizo.color }}
                         onClick={() => jugarRonda(hechizo.tipo)}
                         disabled={bloqueado}
+                        aria-label={`Lanzar ${hechizo.nombre}`}
                     >
                         <img src={hechizo.imagen} alt="" />
 
-                        <span>
-                            <strong>{hechizo.nombre}</strong>
-
-                            <small>
-                                {hechizo.tipo} · Daño {hechizo.danio}
-                            </small>
-                        </span>
+                        <span>{hechizo.nombre}</span>
                     </button>
                 ))}
             </div>
